@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-br" prefix="og: https://ogp.me/ns#">
+
+<head>
+    <!--
+        Metadados
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Página sobre Breno Ariel, desenvolvedor apaixonado por tecnologia.">
+    <meta name="author" content="Breno Ariel">
+
+    <title>
+        Breno - Exata
+    </title>
+
+    <base href="http://127.0.0.1:5500/">
+
+    <link rel="stylesheet" href="/assets/css/exact-styles.css">
+
+    <link rel="icon" href="/assets/img/icones/exact-logo/exact-mark-black.png" type="image/png">
+
+    <!--
+        Open graph
+    -->
+    <meta property="og:title" content="Breno - Sobre mim" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content="https://b-ariel.github.io/src/about.html" />
+    <meta property="og:description" content="Página sobre Breno Ariel, desenvolvedor apaixonado por tecnologia." />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="b-ariel" />
+    <!--
+        Open graph - og:image
+    -->
+    <meta property="og:image" content="https://b-ariel.github.io/assets/img/icones/my-logo/my-mark-black.png" />
+    <meta property="og:image:secure_url"
+        content="https://b-ariel.github.io/assets/img/icones/my-logo/my-mark-black.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:alt" content="Ícone </> em quadrado preto." />
+
+    <!--
+        X cards - Twitter cards
+    -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Breno - Sobre mim" />
+    <meta name="twitter:description" content="Página sobre Breno Ariel, desenvolvedor apaixonado por tecnologia." />
+    <!--
+        X cards - Twitter cards - twitter:image
+    -->
+    <meta name="twitter:image" content="https://b-ariel.github.io/assets/img/icones/my-logo/my-mark-black.png" />
+
+</head>
+
+<body>
+    <script src="/assets/js/exact-script.js" defer>
+    </script>
+
+    <video autoplay muted loop playsinline id="background-video">
+        <source src="/assets/vid/exact-science/binary-code-wave-1920x1080x.mp4" type="video/mp4">
+    </video>
+
+    <aside>
+        <nav id="mySidenav" class="sidenav">
+            <a href="/src/about.html">
+                Sobre mim
+            </a>
+            <a href="/src/my-links.html">
+                Meus links
+            </a>
+            <hr>
+            <button class="dropdown-btn">
+                &lt;Diretório local&gt; (B:)
+            </button>
+            <div class="dropdown-container">
+                <button class="dropdown-btn">
+                    /assets
+                </button>
+                <div class="dropdown-container">
+                    <a href="#">
+                        lorem
+                    </a>
+                </div>
+                <button class="dropdown-btn">
+                    /pages
+                </button>
+                <div class="dropdown-container">
+                    <button class="dropdown-btn">
+                        /bugigangas
+                    </button>
+                    <div class="dropdown-container">
+                        <a href="/pages/bugigangas/bugigangas.html">
+                            /bugigangas.html
+                        </a>
+                    </div>
+                </div>
+                <div class="dropdown-container">
+                    <button class="dropdown-btn">
+                        /database
+                    </button>
+                    <div class="dropdown-container">
+                        <a href="/pages/database/database-page-1.html">
+                            /database-page-1.html
+                        </a>
+                    </div>
+                </div>
+                <button class="dropdown-btn">
+                    /src
+                </button>
+                <div class="dropdown-container">
+                    <button class="dropdown-btn">
+                        /exact-science
+                    </button>
+                    <div class="dropdown-container">
+                        <a href="/src/exact-science/exact.html">
+                            /exact.html
+                        </a>
+                        <a href="/src/exact-science/terminal.html">
+                            /terminal.html
+                        </a>
+                        <a href="/src/exact-science/readme.txt">
+                            /readme.txt
+                        </a>
+                    </div>
+                    <a href="/src/about.html">
+                        /about.html
+                    </a>
+                    <a href="/src/my-links.html">
+                        /my-links.html
+                    </a>
+                </div>
+                <a href="/index.html">
+                    /index.html
+                </a>
+                <a href="/LICENSE.TXT">
+                    /LICENSE.TXT
+                </a>
+            </div>
+        </nav>
+    </aside>
+
+    <main>
+        <div id="menu-hamburguer">
+            <div class="menu-container" onclick="toggleNav(this)" title="Abrir/Fechar menu">
+                <div class="bar1"></div>
+                <div class="bar2"></div>
+                <div class="bar3"></div>
+            </div>
+
+            <div class="toolbar">
+                <button onclick="createWindow('Licença')">
+                    + Licença MIT
+                </button>
+                <button onclick="createWindow('Leia-me')">
+                    + Leia-me
+                </button>
+                <button onclick="createWindow('Terminal')">
+                    + Terminal
+                </button>
+                <button onclick="createWindow('Calculadora')">
+                    + Calculadora
+                </button>
+                <button onclick="createWindow('Exercícios')">
+                    + Exercícios
+                </button>
+            </div>
+        </div>
+        <div class="desktop" id="desktop"></div>
+    </main>
+
+</body>
+
+</html>

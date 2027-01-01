@@ -17,7 +17,7 @@
 
     <link rel="stylesheet" href="/assets/css/main-styles.css">
 
-    <link rel="icon" href="/assets/img/icones/my-logo/my-mark-black.png" type="image/png">
+    <link rel="icon" href="/assets/img/icones/meu-blog/meu-blog-black.png" type="image/png">
 
     <!--
         Open graph
@@ -57,12 +57,19 @@
 <body class="home">
 
     <header>
-
-        <h1>
-            Seja muito bem-vindo(a) ao meu site!😎
+        
+        <h1 class="mark no-style">
+            <a href="index.html">
+                <div class="icon-flip">
+                    <img src="/assets/img/icones/my-blog-logo/my-blog-mark-circle-black.png" alt="Ícone </> em círculo preto." class="icon-front">
+                    <img src="/assets/img/icones/my-blog-logo/my-blog-mark-circle-white.png" alt="Ícone </> em círculo branco." class="icon-back">
+                </div>
+                <em>Meu Blog</em>
+            </a>
         </h1>
+
         <h2>
-            O espaço onde guardo minhas anotações 🤓☝️
+            🤓☝️ Seja muito bem-vindo ao espaço onde guardo minhas anotações 😎
         </h2>
 
         <nav class="links-header">
@@ -86,17 +93,23 @@
                 Olá caro internauta
             </h3>
             <p>
-                Fiz este sítio eletrônico para armazenar minhas ideias, guias, anotações e quaisquer registros sobre
-                tecnologia
-                que considero interessante.
+                Fiz <em>Meu Blog</em> para armazenar minhas ideias, guias, anotações e quaisquer registros sobre
+                tecnologia que considero interessante.
             </p>
             <p>
                 E <mark>ainda está na fase de construção</mark>, então, se você encontrar algum erro ou tiver alguma
-                sugestão, por
-                favor, me avise!
+                sugestão, por favor, me avise!
             </p>
             <p>
-                Grato pela compreensão e por visitar meu site! Espero que encontre algo útil aqui. 😊
+                Grato pela compreensão e por visitar <em>Meu Blog</em>, espero que encontre algo útil aqui. 😊
+            </p>
+        </section>
+
+        <section class="page">
+            <p>
+                E sim, esse projeto se chama <span class="glow-text">Meu Blog &copy;</span> porque o nome era tão bom
+                que eu não consegui pensar em outro.
+                Nome provisório definitivo desde 2025.
             </p>
         </section>
 
@@ -113,6 +126,9 @@
             <p>
                 <mark>São carregados via <i lang="en">JavaScript</i> em certas páginas.</mark>
             </p>
+            <p>
+                (Caso já esteja ativado, por favor, desconsidere esta mensagem)
+            </p>
         </section>
 
         <hr>
@@ -120,27 +136,63 @@
         <section class="page links-normal">
             <h3>
                 <a href="/pages/bugigangas/bugigangas.html" target="_self">
-                    Minhas BUGIGANGAS aqui
+                    MINHAS BUGIGANGAS AQUI
                 </a>
             </h3>
-            <p>
-                Página para <b>acessar meus arquivos!</b>
-            </p>
             <p>
                 <b>Última data de atualização:</b>
                 <time datetime="2026-06-12">12 de junho de 2026</time>
             </p>
         </section>
 
+        <article class="page">
+            <h3>
+                Guia de <i lang="en">Markdown</i>
+            </h3>
+
+            <ul class="no-style">
+                <li>
+                    <p class="links-normal">
+                        <a href="/pages/markdown/commonmark/commonmark-page-1.html" target="_self">
+                            <i lang="en">CommonMark</i> - última versão 0.31.2 (<time datetime="2024-01-28">28 de
+                                janeiro de 2024</time>)
+                        </a>
+                    </p>
+                </li>
+                <li>
+                    <p class="links-normal">
+                        <a href="/pages/markdown/github-flavored-markdown/github-flavored-markdown-page-1.html"
+                            target="_self">
+                            <i lang="en">GFM</i> - Última versão 0.29
+                        </a>
+                    </p>
+                </li>
+            </ul>
+
+            <p>
+                <b>Última data de atualização:</b>
+                <time datetime="2026-06-12">12 de junho de 2026</time>
+            </p>
+        </article>
+
+        <article class="page">
+            <h3>
+                AsciiDoc
+            </h3>
+        </article>
+
+        <article class="page">
+            <h3>
+                LaTeX
+            </h3>
+        </article>
+
         <article class="page links-normal">
             <h3>
                 <a href="/pages/database/database-page-1.html" target="_self">
-                    O que é um BANCO DE DADOS?
+                    O que é um banco de dados?
                 </a>
             </h3>
-            <p>
-                Este <b>resumo</b> fará você entender melhor!
-            </p>
             <p>
                 <b>Última data de atualização:</b>
                 <time datetime="2026-06-12">12 de junho de 2026</time>
@@ -157,10 +209,7 @@
                 Direitos autorais &copy;
             </h4>
             <p>
-                Licença MIT
-            </p>
-            <p>
-                <time datetime="2025">2025</time>
+                No ar desde <time datetime="2025">2025</time>!
             </p>
             <p>
                 Breno Ariel
@@ -174,6 +223,11 @@
             <nav class="links-footer">
                 <ul>
                     <li>
+                        <a href="/LICENSE.TXT" target="_blank">
+                            Licença MIT
+                        </a>
+                    </li>
+                    <li>
                         <a href="assets/components/web-component/sketch.html" target="_self">
                             Esboço web
                         </a>
@@ -181,21 +235,6 @@
                     <li>
                         <a aria-disabled="true">
                             em breve... sitemap
-                        </a>
-                    </li>
-                    <li>
-                        <a aria-disabled="true">
-                            em breve... projetos
-                        </a>
-                    </li>
-                    <li>
-                        <a aria-disabled="true">
-                            em breve... tutoriais
-                        </a>
-                    </li>
-                    <li>
-                        <a aria-disabled="true">
-                            em breve... jogos
                         </a>
                     </li>
                 </ul>

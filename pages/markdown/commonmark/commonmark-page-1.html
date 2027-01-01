@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="pt-br" prefix="og: https://ogp.me/ns#">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!--
+        Componente Web - Head
+    -->
+    <app-head page="commonmark"></app-head>
+    <script src="/assets/components/web-component/head/head.js" defer>
+    </script>
+
+</head>
+
+<body class="home">
+
+    <script type="module" src="/assets/js/import-script.js" defer></script>
+
+    <header>
+
+        <!--
+            Componente Web - Header
+        -->
+        <app-header></app-header>
+        <script src="/assets/components/web-component/header/header.js" defer>
+        </script>
+
+    </header>
+
+    <main class="container">
+
+        <article class="page">
+            <h3>Introdução ao <i lang="en">CommonMark</i>:</h3>
+            <p>
+                <b>Origem:</b> O <i lang="en">Markdown</i> é um formato de texto simples para redação de documentos
+                estruturados, baseado em convenções de formatação usadas em e-mails e fóruns. Foi criado em <time
+                    datetime="2004">2004</time> por <b>John Gruber</b> com colaboração de <b>Aaron Swartz</b>, sendo
+                lançado com uma descrição de sintaxe, porém a especificação original de Gruber deixou vários pontos
+                sintáticos sem definição clara e não havia regras explícitas sobre tópicos essenciais.
+            </p>
+            <p>
+                A ausência de um padrão gerou ferramentas com comportamentos conflitantes, pois um arquivo renderizado
+                em um sistema podia ser exibido de forma totalmente diferente em outro, e como o <i
+                    lang="en">Markdown</i> não gera avisos de "erros de sintaxe", os problemas eram difíceis de detectar
+                de imediato.
+            </p>
+            <p>
+                Para conter esses problemas, o <i lang="en">CommonMark</i> foi criado em <time
+                    datetime="2014">2014</time> para especificar e padronizar a sintaxe do <i lang="en">Markdown</i> de
+                maneira não errônea.
+            </p>
+            <p>
+                <b>Objetivo:</b> O principal diferencial do <i lang="en">Markdown</i> em relação a outras linguagens de
+                marcação leves é a sua <b>alta legibilidade</b>, sendo a meta central, permitir que o documento seja
+                lido e publicado como texto puro, sem parecer poluído por códigos de marcação.
+            </p>
+        </article>
+
+        <section class="page">
+            <p>
+                Será abordados estes temas:
+            </p>
+            <nav>
+                <ol class="links-normal">
+                    <li>
+                        <a href="/pages/markdown/commonmark/commonmark-page-1.html#prologue">
+                            Prólogo:
+                        </a>
+                        <ol>
+                            <li>
+                                <a href="/pages/markdown/commonmark/commonmark-page-1.html#characters-and-lines">
+                                    Caracteres e linhas:
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/pages/markdown/commonmark/commonmark-page-1.html#tabs">
+                                    Tabulações (<kbd>Tab</kbd>):
+                            </li>
+                            <li>
+                                <a href="/pages/markdown/commonmark/commonmark-page-1.html#insecure-characters">
+                                    Caracteres inseguros:
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/pages/markdown/commonmark/commonmark-page-1.html#backslash-escapes">
+                                    Escapes com barra invertida:
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    href="/pages/markdown/commonmark/commonmark-page-1.html#entity-and-numeric-character-references">
+                                    Referências a entidades e caracteres numéricos:
+                                </a>
+                            </li>
+                        </ol>
+                    </li>
+                    <li>
+                        <a href="/pages/markdown/commonmark/commonmark-page-1.html#block-elements">
+                            Elementos em blocos:
+                        </a>
+                        <ol>
+                            <li>
+                                <a href="/pages/markdown/commonmark/commonmark-page-1.html#thematic-breaks">
+                                    Divisores temáticos
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/pages/markdown/commonmark/commonmark-page-1.html#atx-headings">
+                                    Títulos ATX
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/pages/markdown/commonmark/commonmark-page-1.html#setext-headings">
+                                    Títulos Setext
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/pages/markdown/commonmark/commonmark-page-1.html#indented-code-blocks">
+                                    Blocos de código indentados
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/pages/markdown/commonmark/commonmark-page-1.html#fenced-code-blocks">
+                                    Blocos de código delimitados
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/pages/markdown/commonmark/commonmark-page-1.html#html-blocks">
+                                    Blocos <i lang="en"><abbr title="HyperText Markup Language">HTML</abbr></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/pages/markdown/commonmark/commonmark-page-1.html#link-reference">
+                                    Referência de link
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/pages/markdown/commonmark/commonmark-page-1.html#block-quotes">
+                                    Citações em bloco
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/pages/markdown/commonmark/commonmark-page-1.html#lists">
+                                    Listas
+                                </a>
+                            </li>
+                        </ol>
+                    </li>
+                    <li>
+                        <a href="/pages/markdown/commonmark/commonmark-page-1.html#inline-elements">
+                            Elementos em linhas:
+                        </a>
+                    </li>
+                    <li>
+                        <a href="">
+                            Suporte:
+                        </a>
+                    </li>
+                </ol>
+            </nav>
+
+            <p>
+                <b>Neste guia será apresentado alguns exemplos e seus resultados para facilitar a explicação, então
+                    fique atento aos detalhes.</b>
+            </p>
+            <p class="links-normal">
+                <strong>EM CASOS DE DÚVIDA, SEMPRE BUSCAR A <a href="https://commonmark.org/"
+                        target="_blank">DOCUMENTAÇÃO</a> OFICIAL!</strong>
+            </p>
+        </section>
+
+        <article class="page">
+
+            <details class="details details-rectangular">
+                <summary class="summary summary-rectangular" id="prologue">
+                    Prólogo:
+                </summary>
+
+                <details class="details details-underlined">
+                    <summary class="summary summary-underlined" id="characters-and-lines">
+                        Caracteres e linhas:
+                    </summary>
+                    <p>
+                        <b>Obs.:</b> Na definição de caractere, qualquer sequência de caracteres forma um documento
+                        válido.
+                    </p>
+                    <p>
+                        <b>Obs.:</b> Especificação define caractere como um ponto de código <i lang="en">Unicode</i>
+                        (padrão universal que permite representar todos os caracteres de todas as línguas escritas do
+                        mundo em sistemas computacionais, independentemente da plataforma, programa ou idioma).
+                    </p>
+                    <p>
+                        <b>Obs.:</b> Documento trata linhas como compostas por caracteres em vez de <i
+                            lang="en">bytes</i>, sem restringir a uma codificação específica.
+                    </p>
+                    <p>
+                        <b>Obs.:</b> Uma linha que não possui caracteres ou que contém apenas espaços ou tabulações é
+                        considerada uma linha em branco.
+                    </p>
+                    <pre class="code-example"><code class="language-markdown">
+Lorem ipsum dolor sit amet consectetur adipisicing elit.
+Lorem ipsum dolor sit amet consectetur adipisicing elit.
+
+Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                    </code></pre>
+                    <pre class="code-example" data-language="Resultado"><code class="language-none">
+Lorem ipsum dolor sit amet consectetur adipisicing elit. Lorem ipsum dolor sit amet consectetur adipisicing elit.
+
+Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                    </code></pre>
+                </details>
+
+                <details class="details details-underlined">
+                    <summary class="summary summary-underlined" id="tabs">
+                        Tabulações (<kbd>Tab</kbd>):
+                    </summary>
+                    <p>
+                        <b>Obs.:</b> As tabulações (<kbd>Tab</kbd>) no meio das linhas não são expandidas para espaços
+                        em texto comum. Contudo, em contextos onde o espaçamento define a estrutura de blocos, as
+                        tabulações funcionam como se fossem substituídas por espaços alinhados a paradas de tabulação de
+                        4 caracteres.
+                    </p>
+                    <pre class="code-example"><code class="language-markdown">
+Lorem,    ipsum    dolor    sit    amet    consectetur    adipisicing    elit. \
+Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                    </code></pre>
+                    <pre class="code-example" data-language="Resultado"><code class="language-none">
+Lorem, ipsum dolor sit amet consectetur adipisicing elit.
+Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                    </code></pre>
+                </details>
+
+                <details class="details details-underlined">
+                    <summary class="summary summary-underlined" id="insecure-characters">
+                        Caracteres inseguros:
+                    </summary>
+                    <p>
+                        <b>Obs.:</b> Por motivos de segurança, o caractere nulo (U+0000) do <i lang="en">Unicode</i>
+                        deve ser obrigatoriamente substituído pelo caractere de substituição (U+FFFD).
+                    </p>
+                </details>
+
+                <details class="details details-underlined">
+                    <summary class="summary summary-underlined" id="backslash-escapes">
+                        Escapes com barra invertida:
+                    </summary>
+                    <p>
+                        <b>Obs.:</b> Qualquer caractere pode ser escapado com uma barra invertida (\), anulando seu
+                        significado especial no Markdown para que seja renderizado como caractere literal.
+                    </p>
+                    <p>
+                        <b>Obs.:</b> Barras invertidas (\) posicionadas antes de caracteres que não pertencem ao <i
+                            lang="en">Unicode</i> são mantidas como barras literais (\).
+                    </p>
+                    <p>
+                        <b>Obs.:</b> Barra invertida (\) no final de uma linha é interpretada como uma quebra de linha.
+                    </p>
+                    <p>
+                        <b>Obs.:</b> Escapes com barra invertida não funcionam dentro de blocos de código, trechos de
+                        código em linha, links automáticos e <i lang="en"><abbr
+                                title="HyperText Markup Language">HTML</abbr></i> puro. No entanto, funcionam em /urls,
+                        títulos de <i lang="en">links</i>, definições de referência e o texto opcional para informações
+                        de blocos
+                        de código.
+                    </p>
+                    <pre class="code-example"><code class="language-markdown">
+# Título 1
+
+\# Título 1
+
+Lorem, ipsum dolor sit amet consectetur adipisicing elit.
+Lorem, ipsum dolor sit amet consectetur adipisicing elit. \
+Lorem, ipsum dolor sit amet consectetur adipisicing elit.
+                    </code></pre>
+                    <pre class="code-example" data-language="Resultado"><code class="language-none">
+<h1>tTtulo 1</h1>
+# Título 1
+<p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Lorem, ipsum dolor sit amet consectetur adipisicing elit.<br>Lorem, ipsum dolor sit amet consectetur adipisicing elit.</p>
+                    </code></pre>
+                </details>
+
+                <details class="details details-underlined">
+                    <summary class="summary summary-underlined" id="entity-and-numeric-character-references">
+                        Referências a entidades e caracteres numéricos:
+                    </summary>
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+As referências de entidade consistem em `&` + qualquer um dos nomes de entidade HTML5 válidos + `;`.
+                    <p>
+                        <b>Obs.:</b> Referências as entidades do <i lang="en"><abbr
+                                title="HyperText Markup Language">HTML</abbr></i> válidas, como
+                        <code>&amp;copy&#59; (©)</code>, e referências numéricas decimais, como
+                        <code>&amp;#35&#59; (#)</code> ou hexadecimais, como <code>&amp;#x22&#59; (")</code> são válidas
+                        e convertidas para seus respectivos caracteres <i lang="en">Unicode</i>.
+                    </p>
+                    <p>
+                        <b>Obs.:</b> Entidades e referências numéricas não podem ser usadas para definir a estrutura do
+                        documento. Por exemplo, <code>&amp;#42&#59;</code> renderiza o caractere asterisco (*), mas não
+                        pode ser usado no lugar de asteriscos para abrir ênfase, criar itens de lista ou divisoes
+                        temáticas.
+                    </p>
+                    <p>
+                        <b>Obs.:</b> Entidades e referências numéricas são tratadas como texto simples sem formatação
+                        quando estão dentro de trechos de código ou blocos de código.
+                    </p>
+                    <p>
+                        <b>Obs.:</b> Interpretadores conformes não precisam guardar a informação sobre se um caractere
+                        foi inserido via <i lang="en">Unicode</i> direto ou por código de entidade <i lang="en"><abbr
+                                title="HyperText Markup Language">HTML</abbr></i>.
+                    </p>
+                    <pre class="code-example"><code class="language-markdown">
+(Espaço) &amp;nbsp; &amp;#160; &amp;#xA0; \
+(&) &amp;amp; &amp;#38; &amp;#x26; \
+(<) &amp;lt; &amp;#60; &amp;#x3C; \
+(>) &amp;gt; &amp;#62; &amp;#x3E; \
+(") &amp;quot; &amp;#34; &amp;#x22; \
+(') &amp;apos; &amp;#39; &amp;#x27; \
+(©) &amp;copy; &amp;#169; &amp;#xA9; \
+(®) &amp;reg; &amp;#174; &amp;#xAE; \
+(™) &amp;trade; &amp;#8482; &amp;#x2122; \
+(°) &amp;deg; &amp;#176; &amp;#xB0;
+                    </code></pre>
+                </details>
+            </details>
+
+            <details class="details details-rectangular">
+                <summary class="summary summary-rectangular" id="block-elements">
+                    Elementos em blocos:
+                </summary>
+                <h3>
+                    Visão geral:
+                </h3>
+                <p>
+                    <b>Conceito:</b> O <i lang="en">CommonMark</i> interpreta um documento como uma sequência
+                    estruturada de blocos (elementos estruturais como parágrafos, citações, listas, títulos e blocos de
+                    código).
+                </p>
+                <p>
+                    <b>Subdivisão dos conteúdos:</b> Alguns blocos abrigam outros blocos em seu interior (como citações
+                    e itens de lista), enquanto outros contêm apenas conteúdo em linha (textos, links, ênfases, imagens
+                    e trechos de código).
+                </p>
+                <h3>
+                    Regra de prioridade:
+                </h3>
+                <p>
+                    Os indicadores de estrutura de bloco sempre têm precedência sobre os indicadores de estrutura em
+                    linha. Por exemplo, a marcação de uma lista de dois itens prevalece mesmo se houver uma abertura de
+                    grave (`) (trecho de código) não fechada no primeiro item.
+                </p>
+                <p>
+                    <b>Processamento em duas etapas:</b> Essa hierarquia permite dividir o processo de análise em duas
+                    fases bem delimitadas:
+                </p>
+                <ol>
+                    <li>
+                        <b>Estrutura de blocos:</b> O interpretador lê o texto linha por linha para construir a árvore
+                        de blocos e mapear as definições de referência de links.
+                    </li>
+                    <li>
+                        <b>Estrutura em linha:</b> Com a estrutura de blocos definida, o conteúdo textual dentro de
+                        parágrafos e títulos é analisado para identificar a formatação em linha. Como o processamento em
+                        linha de um bloco não afeta os outros, essa fase pode ser executada de forma paralelizada.
+                    </li>
+                </ol>
+                <h3>
+                    Categorização dos blocos:
+                </h3>
+                <p>
+                    Todos os blocos no <i lang="en">CommonMark</i> são classificados em duas categorias:
+                </p>
+                <ul>
+                    <li>
+                        <b>Blocos contêineres:</b> Blocos que podem conter outros blocos em seu interior (como blocos de
+                        citação e itens de lista).
+                    </li>
+                    <li>
+                        <b>Blocos folha:</b> Blocos terminais da estrutura que não podem conter outros blocos, apenas
+                        conteúdo em linha ou texto puro (como títulos, parágrafos, divisores temáticos e blocos de
+                        código).
+                    </li>
+                </ul>
+                <details class="details details-underlined">
+                    <summary class="summary summary-underlined" id="thematic-breaks">
+                        Divisores temáticos:
+                    </summary>
+                    <p>
+                        <b>Sintaxe:</b> Linha contendo pelo menos 3 caracteres idênticos:
+                    </p>
+                    <ul>
+                        <li>
+                            hífens (-);
+                        </li>
+                        <li>
+                            Sublinhados (_);
+                        </li>
+                        <li>
+                            Asteriscos (*);
+                        </li>
+                    </ul>
+                    <p>
+                        <b>Obs.:</b> São permitidos (apenas) espaços antes, entre e depois nesses caracteres.
+                    </p>
+                    <pre class="code-example"><code class="language-markdown">
+---
+
+____________
+
+* * * * * * * * * * * *
+                </code></pre>
+                    <pre class="code-example" data-language="Resultado"><code class="language-none">
+<hr>
+                </code></pre>
+                </details>
+
+                <details class="details details-underlined">
+                    <summary class="summary summary-underlined" id="atx-headings">
+                        Títulos ATX:
+                    </summary>
+                    <p>
+                        <b>Sintaxe:</b> Formados por uma sequência de 1 a 6 caracteres de cerquilha (#), definindo o
+                        nível
+                        do título de 1 a 6 com a quantidade de cerquilhas (#), respectivamente.
+                    </p>
+                    <p>
+                        <b>Obs.:</b> Precisam ser seguidos obrigatoriamente por um espaço, tabulação ou fim de linha.
+                    </p>
+                    <pre class="code-example"><code class="language-markdown">
+# título 1
+## título 2
+### Título 3
+#### Título 4
+##### Título 5
+###### Título 6
+                </code></pre>
+                    <pre class="code-example" data-language="Resultado"><code class="language-none">
+<h1>título 1</h1>
+<h2>título 2</h2>
+<h3>Título 3</h3>
+<h4>Título 4</h4>
+<h5>Título 5</h5>
+<h6>Título 6</h6>
+                </code></pre>
+                </details>
+
+                <details class="details details-underlined">
+                    <summary class="summary summary-underlined" id="setext-headings">
+                        Títulos Setext:
+                    </summary>
+                    <p>
+                        <b>Sintaxe:</b> Formados por uma ou mais linhas de texto seguidas por uma linha de sublinhado
+                        composta por esses caracteres:
+                    </p>
+                    <ul>
+                        <li>
+                            Sinais de igual (=) para títulos de nível 1;
+                        </li>
+                        <li>
+                            hífens (-) para títulos de nível 2;
+                        </li>
+                    </ul>
+                    <pre class="code-example"><code class="language-markdown">
+Lorem ipsum
+dolor sit amet consectetur
+adipisicing elit.
+=
+
+Lorem ipsum dolor sit amet consectetur adipisicing elit.
+----------
+                </code></pre>
+                    <pre class="code-example" data-language="Resultado"><code class="language-none">
+<h1>Lorem ipsum dolor sit amet consectetur adipisicing elit.</h1>
+<h2>Lorem ipsum dolor sit amet consectetur adipisicing elit.</h2>
+                </code>
+            </details>
+
+            <details class="details details-underlined">
+                <summary class="summary summary-underlined" id="indented-code-blocks">
+                    Blocos de código indentados:
+                </summary>
+                <p>
+                    Sintaxe: Sequências de linhas não brancas precedidas por 4 ou mais espaços de indentação.
+                </p>
+                <p>
+                    <b>Obs.:</b> Processamento do conteúdo é tratado como texto literal bruto (sem interpretação de marcação em linha).
+                </p>
+                <p>
+                    <b>Obs.:</b> Espaços adicionais além dos 4 iniciais são mantidos na saída.
+                </p>
+                <p>
+                    <b>Obs.:</b> Não possuem texto opcional para informações.
+                </p>
+                <p>
+                    <b>Obs.:</b> Não podem interromper parágrafos (exigem uma linha em branco antecedente).
+                </p>
+                <p>
+                    <b>Obs.:</b> Qualquer linha não branca com menos de 4 espaços encerra o bloco imediatamente.
+                </p>
+                <pre class="code-example"><code class="language-markdown">
+    Um simples
+
+       bloco de código recuado
+Lorem ipsum dolor sit amet consectetur, adipisicing elit.
+                </code></pre>
+                    <pre class="code-example" data-language="Resultado"><code class="language-none">
+<pre><code>Um simples
+
+  bloco de código recuado
+</code></pre>
+                    <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit.</p>
+                    </code></pre>
+                </details>
+
+                <details class="details details-underlined">
+                    <summary class="summary summary-underlined" id="fenced-code-blocks">
+                        Blocos de código delimitados:
+                    </summary>
+                    <p>
+                        <b>Sintaxe:</b> Delimitados por cercas de no mínimo 3 graves (```) ou 3 tis (~~~).
+                    </p>
+                    <p>
+                        <b>Obs.:</b> Não é permitido misturar graves (`) e tis (~) na mesma cerca.
+                    </p>
+                    <p>
+                        <b>Obs.:</b> Precisa de um fechamento (terminar com uma cerca do mesmo tipo e com pelo menos a
+                        mesma quantidade de caracteres da abertura).
+                    </p>
+                    <p>
+                        <b>Obs.:</b> A linha de abertura pode conter um texto opcional para informações, sendo
+                        geralmente o primeiro termo a indicação da linguagem para destaque de sintaxe.
+                    </p>
+                    <p>
+                        <b>Obs.:</b> Se a cerca for de graves, o texto informativo não pode conter graves.
+                    </p>
+                    <pre class="code-example"><code class="language-markdown">
+```python
+print("Olá, mundo!")
+```
+
+~~~javascript
+console.log("Olá, mundo!");
+~~~
+                </code></pre>
+                    <pre class="code-example"><code class="language-python">
+<code lang="python">print("Olá, mundo!")</code>
+            </code></pre>
+                    <pre class="code-example"><code class="language-javascript">
+console.log("Olá, mundo!");
+                </code></pre>
+                </details>
+
+                <details class="details details-underlined">
+                    <summary class="summary summary-underlined" id="html-blocks">
+                        Blocos <i lang="en"><abbr title="HyperText Markup Language">HTML</abbr></i>:
+                    </summary>
+                    <p>
+                        <b>Conceito:</b> Grupos de linhas passados diretamente como <i lang="en"><abbr title="HyperText Markup Language">HTML</abbr></i> bruto, sem escape.
+                    </p>
+                    <p>
+                        <b>Obs.:</b> Classificados em 7 tipos conforme suas condições de início e término:
+                    </p>
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque reprehenderit officia cupiditate unde temporibus similique doloribus, sequi, earum voluptas facere tenetur quos, aliquam dolorem deserunt odio at sunt ipsa ex.
+                    <ul>
+                        <li>
+                            <b>Tipos 1:</b> Iniciados por tags específicas (como <code>&lt;script&gt;</code>, <code>&lt;style&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;pre&gt;</code>, <code>&lt;!--</code>, <code>&lt;?&gt;</code>, <code>&lt;!DOCTYPE</code>, <code>&lt;![CDATA[</code>). Fecham apenas ao encontrar a tag de término correspondente.
+                        </li>
+                        <li>
+                            <b>Tipo 2:</b> A linha começa com a sequência
+                        </li>
+                        <li>
+                            <b>Tipo 3:</b> A linha começa com a sequência
+                        </li>
+                        <li>
+                            <b>Tipo 4:</b> A linha começa com a sequência
+                        </li>
+                        <li>
+                            <b>Tipo 5:</b> A linha começa com a sequência
+                        </li>
+                        <li>
+                            <b>Tipo 6:</b> Iniciados por tags estruturais de bloco do <i lang="en"><abbr title="HyperText Markup Language">HTML</abbr></i> (como <code>&lt;div&gt;</code>, <code>&lt;table&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;ul&gt;</code>, etc.). Encerrados por uma linha em branco.
+                        </li>
+                        <li>
+                            <b>Tipo 7:</b> Iniciados por tags genéricas completas em uma linha isolada. Também encerrados por linha em branco.
+                        </li>
+                    </ul>
+<>
+<code>&lt;&gt;</code>
+                </details>
+
+                <details class="details details-underlined">
+                    <summary class="summary summary-underlined" id="link-reference">
+                        Referência de <i lang="en">link</i>:
+                    </summary>
+                    <p>
+                        <b>Sintaxe:</b> No formato: [rótulo]: /url "título opcional"
+                    </p>
+                    <p>
+                        <b>Obs.:</b> A sintaxe não gera saída visível, apenas cria um mapeamento de rótulo para /url e
+                        título
+                    </p>
+                    <p>
+                        <b>Obs.:</b> Precisam ser referenciados com: [rótulo]
+                    </p>
+                    <p>
+                        <b>Obs.:</b> Podem ser referenciados antes ou depois dos <i lang="en">links</i> que as utilizam.
+                    </p>
+                    <p>
+                        <b>Obs.:</b> O mapeamento de rótulos é insensível a maiúsculas/minúsculas e em caso de rótulos
+                        duplicados, a primeira definição prevalece.
+                    </p>
+                    <pre class="code-example"><code class="language-markdown">
+[umlink]: https://b-ariel.github.io/ "um texto opcional aqui"
+
+[umlink] Lorem ipsum dolor, sit amet consectetur adipisicing elit [outrolink].
+
+[outrolink]:
+https://b-ariel.github.io/
+                    </code></pre>
+                    <pre class="code-example" data-language="Resultado"><code class="language-none">
+<a href="https://b-ariel.github.io/" title="um texto opcional aqui">umlink</a> Lorem ipsum dolor, sit amet consectetur adipisicing elit <a href="https://b-ariel.github.io/">outrolink</a>.
+                    </code></pre>
+                </details>
+
+                <details class="details details-underlined">
+                    <summary class="summary summary-underlined" id="block-quotes">
+                        Citações em bloco:
+                    </summary>
+                    <p>
+                        <b>Sintaxe:</b> Marcador de citação é formado pelo caractere maior que (>).
+                    </p>
+                    <p>
+                        <b>Obs.:</b> Em linhas de continuação de um parágrafo (linhas que continuam o texto de um
+                        parágrafo
+                        iniciado anteriormente), o caractere maior que (>), pode ser omitido sem alterar a estrutura da
+                        citação.
+                    </p>
+                    <p>
+                        <b>Obs.:</b> Duas citações de bloco consecutivas sem uma linha em branco entre elas são
+                        unificadas
+                        em uma única citação.
+                    </p>
+                    <p>
+                        <b>Obs.:</b> Uma citação de bloco também pode ser vazia.
+                    </p>
+                    <pre class="code-example"><code class="language-markdown">
+> Uma
+> citação
+de bloco
+
+> Outra citação
+>
+> Continuação aqui
+                    </code></pre>
+                    <pre class="code-example" data-language="Resultado"><code class="language-none">
+<blockquote>Uma citação de bloco</blockquote>
+<blockquote>Outra citação
+
+Continuação aqui</blockquote>
+                    </code></pre>
+                </details>
+
+                <details class="details details-underlined">
+                    <summary class="summary summary-underlined" id="lists">
+                        Listas:
+                    </summary>
+                    <p>
+                        <b>Marcadores de Lista:</b>
+                    </p>
+                    <ul>
+                        <li>
+                            <b>Sintaxe de listas não ordenadas:</b> Caracteres hífen (-), mais (+) ou asterisco (*).
+                        </li>
+                        <li>
+                            <b>Sintaxe de listas ordenadas:</b> Sequência de 0 a 9 dígitos, seguidos por um ponto (.) ou
+                            parêntese de fechamento ()).
+                        </li>
+                    </ul>
+                    <p>
+                        <b>Obs.:</b> Número que inicia o item pode ter de 1 até no máximo 9 dígitos de extensão porque
+                        com
+                        10 dígitos, começamos a observar estouros de inteiro em alguns navegadores.
+                    </p>
+                    <p>
+                        <b>Obs.:</b> Para saber quantos espaços de alinhamento são necessários para que as linhas
+                        seguintes
+                        continuem pertencendo ao mesmo item de lista, é necessário fazer um <b>cálculo da
+                            indentação:</b>
+                    </p>
+                    <ul>
+                        <li>
+                            <b><em>L</em> (largura do marcador):</b> Número de caracteres que compõem o marcador visual
+                            da
+                            lista. Exemplos:
+                            <ul>
+                                <li>
+                                    <b>Caracteres hífen (-), mais (+) ou asterisco (*):</b> L = 1 caractere.
+                                </li>
+                                <li>
+                                    <b>Marcadores 10. e 10):</b> L = 3 caracteres.
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <b><em>E</em> (espaços de separação):</b> Quantidade de espaços em branco colocados entre o
+                            marcador e o texto (deve ser 1 ≤ <em>E</em> ≤ 4 )
+                        </li>
+                        <li>
+                            <b><em>L + E</em> (indentação total exigida):</b> Soma desses dois valores indica quantos
+                            espaços as linhas subsequentes (ou novos blocos) precisam ter no início para ficarem dentro
+                            desse mesmo item.
+                        </li>
+                    </ul>
+                    <p>
+                        <b>Obs.:</b> Linhas de continuação de um parágrafo dentro de um item de lista podem omitir a
+                        indentação e ainda assim pertencerem ao mesmo item.
+                    </p>
+                    <p>
+                        <b>Obs.:</b> Uma lista é uma sequência de um ou mais itens de lista do mesmo tipo (mesmo
+                        marcador ou
+                        delimitador).
+                    </p>
+                    <p>
+                        <b>Obs.:</b> Em listas ordenadas, o número do primeiro item define o número inicial da lista, os
+                        demais números dos itens seguintes são desconsiderados.
+                    </p>
+                    <p>
+                        <b>Obs.:</b> Para impedir que frases do texto comum iniciadas por números (como anos,
+                        estatísticas
+                        etc.) sejam interpretadas por engano como o início de uma lista, apenas listas ordenadas
+                        iniciadas
+                        pelo número 1. ou 1) podem interromper um parágrafo.
+                    </p>
+                    <pre class="code-example"><code class="language-markdown">
+- lista1
+continuação da lista1
++ lista2
+* lista3
+
+-  Essa lista1 tem L=1 e E=2, logo L+E=3
+   - Já essa lista2 tem L=1 e E=1, logo L+E=2
+     - lista3
+
+1. Lista1
+3. Lista2
+6. Lista3
+
+1) Lista1
+1) Lista2
+1) Lista3
+
+1. Lista1
+   - Lista1.1
+   - Lista1.2
+2. Lista2
+   - Lista2.1
+3. Lista3
+                    </code></pre>
+                    <pre class="code-example" data-language="Resultado"><code class="language-none">
+<ul><li>lista1 continuação da lista1</li><li>lista2</li><li>lista3</li></ul>
+<ul><li>Essa lista1 tem L=1 e E=2, logo L+E=3</li>
+<ul><li>Já essa lista2 tem L=1 e E=1, logo L+E=2</li>
+<ul><li>lista3</li></ul></ul></ul>
+<ol><li>lista1</li><li>lista2</li><li>lista3</li></ol>
+<ol><li>lista1</li><li>lista2</li><li>lista3</li></ol>
+<ol><li>lista1<ul><li>Lista1.1</li><li>Lista1.2</li></ul>
+</li><li>lista2<ul><li>lista2.1</li></ul></li>
+<li>lista3</li></ol>
+                    </code></pre>
+                </details>
+            </details>
+
+            <details class="details details-rectangular">
+                <summary class="summary summary-rectangular" id="inline-elements">
+                    Elementos em linhas:
+                </summary>
+
+                <details class="details details-underlined">
+                    <summary class="summary summary-underlined" id="">
+                        Trechos de código em linha:
+                    </summary>
+                    <p>
+                        <b>Sintaxe:</b> Inicia e termina com cadeias de graves (`) de mesmo comprimento.
+                    </p>
+                    <p>
+                        <b>Obs.:</b> Escapes com barra invertida e outras marcações não funcionam dentro de trechos de
+                        código em linha e todos os caracteres são mantidos e renderizados de forma literal.
+                    </p>
+                    <p>
+                        <b>Obs.:</b> Quebras de linha internas são convertidas em espaços.
+                    </p>
+                    <p>
+                        <b>Obs.:</b> Quando um trecho de código começa e termina com espaços, um espaço de cada
+                        extremidade
+                        é removido automaticamente, desde que o conteúdo não seja composto exclusivamente por espaços.
+                        Essa
+                        regra facilita a exibição de caracteres especiais, como graves (`), sem confundi-los com os
+                        delimitadores utilizados para formatar o código.
+                    </p>
+                    <pre class="code-example"><code class="language-markdown">
+`print("Olá Mundo!")`
+
+`` OlaMundo("print()") ``
+
+`
+System.out.println("
+Olá
+,
+Mundo
+!
+");
+`
+
+`` `` OlaMundo("console.log") `` ``
+
+` `` console.log("Olá Mundo!") `` `
+                </code></pre>
+                    <pre class="code-example" data-language="Resultado"><code class="language-none">
+print("Olá Mundo!")
+
+HelloWorld("print")
+
+System.out.println(" Olá , Mundo ! ");
+
+  OlaMundo("console.log")  
+
+`` console.log("Olá Mundo!") ``
+                </code></pre>
+                </details>
+
+                <details class="details details-underlined">
+                    <summary class="summary summary-underlined" id="">
+                        Ênfase:
+                    </summary>
+                    <p>
+                        <b>Sintaxe:</b> Uma série contínua de um ou mais caracteres não escapados:
+                    </p>
+                    <ul>
+                        <li>
+                            Asterisco (*)
+                        </li>
+                        <li>
+                            Sublinhado (_)
+                        </li>
+                    </ul>
+                    <p>
+                        <b>Obs.:</b> Para determinar se um asterisco (*) ou sublinhado (_) está abrindo ou fechando uma
+                        ênfase, é analisado os caracteres que vêm imediatamente antes e depois do delimitado. Essas
+                        verificações levam em conta espaços em branco, pontuação e categorias de caracteres Unicode,
+                        permitindo distinguir situações em que os símbolos realmente representam uma formatação daquelas
+                        em
+                        que devem ser tratados como caracteres comuns:
+                    </p>
+                    <ul>
+                        <li>
+                            <b>Potencial abridor:</b> Verifica se uma sequência pode funcionar como delimitador de
+                            abertura,
+                            analisando principalmente os caracteres que aparecem depois dela.
+                        </li>
+                        <li>
+                            <b>Potencial fechador:</b> verifica se uma sequência pode funcionar como delimitador de
+                            fechamento, considerando os caracteres que aparecem antes dela.
+                        </li>
+                    </ul>
+                    <p>
+                        <b>Obs.:</b> O asterisco (*) permite a criação de ênfases no meio de palavras. Por outro lado, o
+                        sublinhado (_) possui restrições mais rígidas para evitar ênfases acidentais em nomes de
+                        variáveis
+                        ou arquivos. Um caractere sublinhado (_) só pode abrir uma ênfase se não fizer parte de uma
+                        sequência de delimitadores de fechamento (ou seja, não pode estar colado ao final de uma palavra
+                        antes de abrir).
+                    </p>
+                    <p>
+                        <b>Obs.:</b> Quando os delimitadores de abertura e fechamento pertencem a sequências que podem
+                        tanto
+                        abrir quanto fechar ênfases, é aplicado uma regra matemática baseada no comprimento das
+                        sequências:
+                    </p>
+                    <ul>
+                        <li>
+                            A ênfase simples (&lt;em&gt;) abre e fecha com 1 delimitador correspondente, asterisco (*)
+                            ou sublinhado (_).
+                        </li>
+                        <li>
+                            A ênfase forte (&lt;strong&gt;) abre e fecha com 2 delimitadores correspondentes, asteriscos
+                            (**) ou sublinhados (__).
+                        </li>
+                        <li>
+                            Se um delimitador puder tanto abrir quanto fechar, a soma dos comprimentos da sequência
+                            de abertura e da sequência de fechamento não pode ser um múltiplo de 3, a menos que ambos os
+                            comprimentos sejam individualmente múltiplos de 3.
+                        </li>
+                    </ul>
+                    <p>
+                        <b>Obs.:</b> Se uma frase puder ser analisada de múltiplas formas válidas, é aplicado os
+                        seguintes princípios de desempate:
+                    </p>
+                    <ol>
+                        <li>
+                            <b>Minimizar o aninhamento:</b> Prefere-se a interpretação &lt;strong&gt;...&lt;/strong&gt;
+                            em vez de &lt;em&gt;&lt;em&gt;...&lt;/em&gt;&lt;/em&gt;.
+                        </li>
+                        <li>
+                            <b>Ordem das <i lang="en">tags</i>:</b> Prefere-se a estrutura
+                            <code>&lt;em&gt;&lt;strong&gt;...&lt;/strong&gt;&lt;/em&gt;</code> em vez de
+                            <code>&lt;strong&gt;&lt;em&gt;...&lt;/em&gt;&lt;/strong&gt;</code>.
+                        </li>
+                        <li>
+                            <b>Sobreposição de marcações:</b> Quando duas ênfases se sobrepõem, a primeira ênfase que
+                            começou a ser aberta tem prioridade.
+                        </li>
+                        <li>
+                            <b>Mesmo delimitador de fechamento:</b> Quando há dois possíveis delimitadores de abertura
+                            para
+                            o mesmo fechamento, o trecho mais curto (o que abriu por último) tem prioridade.
+                        </li>
+                        <li>
+                            <b>Precedência de outros elementos em linha:</b> Trechos de código, <i lang="en">links</i>,
+                            imagens e <i lang="en">tags</i> têm prioridade maior que a ênfase.
+                        </li>
+                    </ol>
+                    <pre class="code-example"><code class="language-markdown">
+*Texo em itálico aqui*
+
+_Texto em itálico aqui_
+
+**Texo em negrito aqui**
+
+__Texto em negrito aqui__
+
+***Texo em negrito e itálico aqui***
+
+___Texto em negrito e itálico aqui___
+
+Algum*Itálico*Aqui
+
+Algum_Texto_Aqui
+
+*Itálico**Negrito***
+
+**Texto normal **Texto em negrito**
+
+*[página inicial*](https://b-ariel.github.io/)
+                </code></pre>
+                    <pre class="code-example" data-language="Resultado"><code class="language-none">
+<em>Texto em itálico aqui</em>
+
+<em>Texto em itálico aqui</em>
+
+<strong>Texto em negrito aqui</strong>
+
+<strong>Texto em negrito aqui</strong>
+
+<em><strong>Texto em negrito e itálico aqui</strong></em>
+
+<em><strong>Texto em negrito e itálico aqui</strong></em>
+
+Algum<em>Itálico</em>Aqui
+
+Algum_Texto_Aqui
+
+<em>Itálico</em><strong>Negrito</strong>
+
+**Texto normal <strong>Texto em negrito</strong>
+
+*<a href="https://b-ariel.github.io/">página inicial*</a>
+                </code></pre>
+                </details>
+
+                <details class="details details-underlined">
+                    <summary class="summary summary-underlined" id="">
+                        <i lang="en">Links</i>:
+                    </summary>
+                    <p>
+                        <b>Sintaxe:</b> Formado por texto visível, destino /url e título opcional:
+                    </p>
+                    <p>
+                        <code>[rótulo](/url "título opcional")</code>
+                    </p>
+                    <p>
+                        <b>Obs.:</b> Em linha o destino e o título vêm imediatamente após os colchetes do texto, entre
+                        parênteses
+                    </p>
+                    <p>
+                        <b>Obs.:</b> Por referência o texto consulta uma definição cadastrada no mapa do documento.
+                    </p>
+                    <p>
+                        <b>Obs.:</b> Texto do <i lang="en">link</i> é delimitado por colchetes ([]). Não pode conter
+                        outros <i lang="en">links</i> aninhados. Colchetes internos precisam estar escapados (\[) ou
+                        pareados corretamente.
+                    </p>
+                    <p>
+                        <b>Obs.:</b> Destino do <i lang="en">link</i> pode vir entre parênteses angulares (&lt;&gt;)
+                        (sem quebras de linha ou espaços) ou como uma sequência contínua sem espaços e com parênteses
+                        (()) balanceados.
+                    </p>
+                    <p>
+                        <b>Obs.:</b> Título do <i lang="en">link</i> é delimitado por aspas duplas (""), aspas simples
+                        ('')
+                        ou parênteses (()). Pode ocupar múltiplas linhas, mas não pode conter linhas em branco.
+                    </p>
+                    <pre class="code-example"><code class="language-markdown">
+[página inicial](https://b-ariel.github.io/ "Título Um")
+
+[[outra página inicial]]((https://b-ariel.github.io/) 'Título
+Dois')
+
+[página inicial novamente](
+&lt;https://b-ariel.github.io/&gt;
+(Título
+Já
+Perdi
+As
+Contas))
+
+[\[página inicial de novo\]](https://b-ariel.github.io/)
+                </code></pre>
+                    <pre class="code-example" data-language="Resultado"><code class="language-none">
+<a href="https://b-ariel.github.io/" title="Título Um">página inicial</a>
+
+<a href="https://b-ariel.github.io/" title="Título
+Dois">[outra página inicial]</a>
+
+<a href="https://b-ariel.github.io/" title="Título
+Já
+Perdi
+As
+Contas">página inicial novamente</a>
+
+<a href="https://b-ariel.github.io/">[página inicial de novo]</a>
+                </code></pre>
+                </details>
+
+                <details class="details details-underlined">
+                    <summary class="summary summary-underlined" id="">
+                        Imagens:
+                    </summary>
+                    <p>
+                        <b>Sintaxe:</b> Idêntica à sintaxe de <i lang="en">links</i>, porém iniciada pelo caractere de
+                        exclamação (!):
+                    </p>
+                    <p>
+                        <code>![texto alternativo](/imagem.jpg "título opcional")</code>
+                    </p>
+                    <p>
+                        <b>Obs.:</b> O atributo texto alternativo é o conteúdo processado dentro dos colchetes e
+                        convertido para um texto simples sem <i lang="en">tags</i>.
+                    </p>
+                    <p>
+                        <b>Obs.:</b> Ao contrário dos <i lang="en">links</i>, a descrição de uma imagem pode conter <i
+                            lang="en">links</i> em seu interior (cujo texto puro também será extraído para o atributo
+                        texto alternativo).
+                    </p>
+                    <pre class="code-example"><code class="language-markdown">
+![texto para acessibilidade](https://b-ariel.github.io/assets/loads/uploads/test-img/500x500.jpg "imagem para teste")
+
+![AlgoAqui]
+
+[AlgoAqui]: https://b-ariel.github.io/assets/loads/uploads/test-img/1000x1000.jpg "teste"
+
+[![texto para acessibilidade](/assets/loads/uploads/test-img/500x500.jpg "teste")](https://b-ariel.github.io)
+                    </code></pre>
+                    <pre class="code-example" data-language="Resultado"><code class="language-none">
+<img src="/assets/loads/uploads/test-img/500x500.jpg" alt="texto para acessibilidade" title="imagem para teste">
+
+<img src="/assets/loads/uploads/test-img/1000x1000.jpg" alt="AlgoAqui" title="teste">
+
+<a href="/index.html">
+    <img src="/assets/loads/uploads/test-img/500x500.jpg" alt="texto para acessibilidade" title="teste">
+</a>
+                    </code></pre>
+                </details>
+
+                <details class="details details-underlined">
+                    <summary class="summary summary-underlined" id="">
+                        Links automáticos:
+                    </summary>
+                    <p>
+                        <b>Sintaxe:</b> /url absolutas ou endereços de e-mail envolvidos pelos parênteses angulares
+                        (&lt;&gt;).
+                    </p>
+                    <p>
+                        <b>Obs.:</b> As /url absolutas devem começar com um esquema válido:
+                    </p>
+                    <ul>
+                        <li>
+                            Iniciando obrigatoriamente por letra, sendo seguido por dois-pontos (:);
+                        </li>
+                        <li>
+                            2 a 32 caracteres permitidos;
+                        </li>
+                        <li>
+                            São permitidos caracteres alfanuméricos (símbolos formados por letras (A–Z, a–z) e números
+                            (0–9));
+                        </li>
+                        <li>
+                            É permitido o caractere mais (+);
+                        </li>
+                        <li>
+                            É permitido o caractere ponto (.);
+                        </li>
+                        <li>
+                            É permitido o caractere hífen (-);
+                        </li>
+                    </ul>
+                    <p>
+                        <b>Obs.:</b> Os e-mails devem corresponder ao padrão de validação de e-mail do
+                        <i lang="en"><abbr title="HyperText Markup Language">HTML</abbr></i>.
+                        Ao qual é adicionado automaticamente o prefixo <code>mailto:<code> pelo
+                        <i lang="en"><abbr title="HyperText Markup Language">HTML</abbr></i>.
+                    </p>
+                    <p>
+                        <b>Obs.:</b> Como restrição, não é permitido espaços nem escapes com barra invertida em seu interior.
+                    </p>
+                    <pre class="code-example"><code class="language-markdown">
+&lt;http://127.0.0.1:5500/index.html&gt;
+
+&lt;https://b-ariel.github.io&gt;
+                    </code></pre>
+                    <pre class="code-example" data-language="Resultado"><code class="language-none">
+<a href="http://127.0.0.1:5500/index.html">http://127.0.0.1:5500/index.html</a>
+<a href="https://b-ariel.github.io">https://b-ariel.github.io</a>
+                    </code></pre>
+                </details>
+
+                <details class="details details-underlined">
+                    <summary class="summary summary-underlined" id="">
+                        Quebras de linha:
+                    </summary>
+                    <p>
+                        <b>Sintaxe:</b> Uma quebra de linha precedida por:
+                    </p>
+                    <ul>
+                        <li>
+                            Dois ou mais espaços no final da linha;
+                        </li>
+                        <li>
+                            Uma barra invertida (\) no final da linha;
+                        </li>
+                    </ul>
+                    <p>
+                        <b>Obs.:</b> Tem como função força uma quebra de linha visual gerando a <i lang="en">tag</i>
+                        <code>&lt;br&gt;</code>.
+                    </p>
+                    <pre class="code-example"><code class="language-markdown"></code></pre>
+                    <pre class="code-example" data-language="Resultado"><code class="language-none"></code></pre>
+                </details>
+            </details>
+        </article>
+
+    </main>
+
+    <footer>
+
+        <!--
+            Componente Web - Footer
+        -->
+        <app-footer></app-footer>
+        <script src="/assets/components/web-component/footer/footer.js" defer>
+        </script>
+
+    </footer>
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<details class="details details-underlined">
+    <summary class="summary summary-underlined" id="">
+        lorem ipsum...
+    </summary>
+    <p></p>
+    <p></p>
+    <pre class="code-example"><code class="language-markdown"></code></pre>
+    <pre class="code-example" data-language="Resultado"><code class="language-none"></code></pre>
+</details>
+
+
+
+
+Indented code blocks
+Fenced code blocks
+HTML blocks
+Link reference definitions
+Paragraphs
+Blank lines

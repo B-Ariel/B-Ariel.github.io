@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        Breno - Terminal
+    </title>
+
+    <style>
+        :root {
+            --bg: rgb(0, 0, 0);
+            --fg: rgb(0, 255, 0);
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100%;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--fg);
+        }
+
+        main.editor {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        body main.editor pre {
+            font-family: monospace;
+            white-space: pre;
+            margin-bottom: 10px;
+            -webkit-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        #terminal {
+            padding: 10px;
+            font-family: monospace;
+            font-size: clamp(1rem, 2vw, 3rem);
+            min-height: 100vh;
+            box-sizing: border-box;
+            cursor: text;
+        }
+
+        #saida div {
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .linha-entrada {
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+
+        .prompt {
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        #entrada {
+            flex: 1;
+            background: transparent;
+            color: var(--fg);
+            border: none;
+            outline: none;
+            font: inherit;
+            padding: 0;
+            caret-color: var(--fg);
+            caret-shape: block;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="editor">
+
+        <pre class="banner">
+ ________                             ________          ________          ___          _______           ___
+|\   __  \                           |\   __  \        |\   __  \        |\  \        |\  ___ \         |\  \
+ \ \  \|\ /_        ____________      \ \  \|\  \       \ \  \|\  \       \ \  \       \ \   __/|        \ \  \
+  \ \   __  \      |\____________\     \ \   __  \       \ \   _  _\       \ \  \       \ \  \_|/__       \ \  \
+   \ \  \|\  \     \|____________|      \ \  \ \  \       \ \  \\  \|       \ \  \       \ \  \_|\ \       \ \  \____
+    \ \_______\                          \ \__\ \__\       \ \__\\ _\        \ \__\       \ \_______\       \ \_______\
+     \|_______|                           \|__|\|__|        \|__|\|__|        \|__|        \|_______|        \|_______|
+ _________        _______           ________          _____ ______           ___          ________          ________          ___
+|\___   ___\     |\  ___ \         |\   __  \        |\   _ \  _   \        |\  \        |\   ___  \       |\   __  \        |\  \
+\|___ \  \_|     \ \   __/|        \ \  \|\  \       \ \  \\\__\ \  \       \ \  \       \ \  \\ \  \      \ \  \|\  \       \ \  \
+     \ \  \       \ \  \_|/__       \ \   _  _\       \ \  \\|__| \  \       \ \  \       \ \  \\ \  \      \ \   __  \       \ \  \
+      \ \  \       \ \  \_|\ \       \ \  \\  \|       \ \  \    \ \  \       \ \  \       \ \  \\ \  \      \ \  \ \  \       \ \  \____
+       \ \__\       \ \_______\       \ \__\\ _\        \ \__\    \ \__\       \ \__\       \ \__\\ \__\      \ \__\ \__\       \ \_______\
+        \|__|        \|_______|        \|__|\|__|        \|__|     \|__|        \|__|        \|__| \|__|       \|__|\|__|        \|_______|
+        </pre>
+
+        <div id="terminal">
+            <div id="saida"></div>
+            <div class="linha-entrada">
+                <span class="prompt" id="prompt"></span>
+                <input id="entrada" type="text" autocomplete="off" spellcheck="false" autofocus>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Estrutura geral
+        (() => {
+            "use strict";
+
+            // Elementos da página
+            const saida = document.getElementById("saida");          // onde o histórico aparece
+            const entrada = document.getElementById("entrada");     // o <input> de digitação
+            const promptEl = document.getElementById("prompt");    // o <span> com "C:\user\Breno>"
+            const terminal = document.getElementById("terminal"); // o contêiner de tudo
+
+            // Lista de comandos (texto do HELP)
+            const AJUDA = [
+                ["ASSOC", "Exibe ou modifica associações de extensões de arquivo."],
+                ["ATTRIB", "Exibe ou altera atributos de arquivos."],
+                ["BREAK", "Define ou limpa a verificação estendida CTRL+C."],
+                ["BCDEDIT", "Define propriedades no banco de dados de inicialização para controlar o carregamento da inicialização."],
+                ["CACLS", "Exibe ou modifica listas de controle de acesso de arquivos."],
+                ["CALL", "Chama um programa em lotes por meio de outro."],
+                ["CD", "Exibe o nome do diretório atual ou faz alterações nele."],
+                ["CHCP", "Exibe ou define o número da página de código ativa."],
+                ["CHDIR", "Exibe o nome do diretório atual ou faz alterações nele."],
+                ["CHKDSK", "Verifica um disco e exibe um relatório de status."],
+                ["CHKNTFS", "Exibe ou modifica a verificação do disco na inicialização."],
+                ["CLS", "Limpa a tela."],
+                ["CMD", "Inicia uma nova instância do interpretador de comandos do B-Ariel."],
+                ["COLOR", "Define as cores padrão do primeiro plano e da tela de fundo do console."],
+                ["COMP", "Compara o conteúdo de dois arquivos ou grupos de arquivos."],
+                ["COMPACT", "Exibe ou altera a compactação de arquivos em partições NTFS."],
+                ["CONVERT", "Converte volumes FAT em NTFS. Não é possível converter a unidade atual."],
+                ["COPY", "Copia um ou mais arquivos para outro local."],
+                ["DATE", "Exibe ou ajusta a data."],
+                ["DEL", "Exclui um ou mais arquivos."],
+                ["DIR", "Exibe uma lista de arquivos e subdiretórios em um diretório."],
+                ["DISKPART", "Exibe ou configura propriedades de partição de disco."],
+                ["DOSKEY", "Edita linhas de comando, volta a chamar comandos do B-Ariel e cria macros."],
+                ["DRIVERQUERY", "Exibe status e propriedades do driver de dispositivo atual."],
+                ["ECHO", "Exibe mensagens ou ativa/desativa o eco de comandos."],
+                ["ENDLOCAL", "Encerra a localização de alterações de ambiente em um arquivo em lotes."],
+                ["ERASE", "Exclui um ou mais arquivos."],
+                ["EXIT", "Sai do programa CMD.EXE (interpretador de comandos)."],
+                ["FC", "Compara dois arquivos ou grupos de arquivos e exibe as diferenças entre eles."],
+                ["FIND", "Procura uma cadeia de caracteres de texto em um ou mais arquivos."],
+                ["FINDSTR", "Procura cadeias de caracteres em arquivos."],
+                ["FOR", "Executa um determinado comando para cada arquivo em um grupo de arquivos."],
+                ["FORMAT", "Formata um disco para ser usado com o B-Ariel."],
+                ["FSUTIL", "Exibe ou configura as propriedades do sistema de arquivos."],
+                ["FTYPE", "Exibe ou modifica os tipos de arquivo utilizados em associações de extensões de arquivo."],
+                ["GOTO", "Direciona o interpretador de comandos do B-Ariel para uma linha identificada em um programa em lotes."],
+                ["GPRESULT", "Exibe informações de política de grupo para o computador ou usuário."],
+                ["GRAFTABL", "Permite que o B-Ariel exiba um conjunto de caracteres estendidos em modo gráfico."],
+                ["HELP", "Fornece informações de ajuda sobre comandos do B-Ariel."],
+                ["ICACLS", "Exibir, modificar, fazer backup ou restaurar ACLs de arquivos e diretórios."],
+                ["IF", "Realiza processamento condicional em arquivos em lotes."],
+                ["LABEL", "Cria, altera ou exclui o rótulo de volume de um disco."],
+                ["MD", "Cria um diretório."],
+                ["MKDIR", "Cria um diretório."],
+                ["MKLINK", "Cria Links Simbólicos e Links Físicos"],
+                ["MODE", "Configura um dispositivo do sistema."],
+                ["MORE", "Exibe a saída fazendo pausa a cada tela."],
+                ["MOVE", "Move um ou mais arquivos de um diretório para outro diretório."],
+                ["OPENFILES", "Exibe arquivos abertos por usuários remotos para um compartilhamento de arquivo."],
+                ["PATH", "Exibe ou define um caminho de pesquisa para arquivos executáveis."],
+                ["PAUSE", "Suspende o processamento de um arquivo em lotes e exibe uma mensagem."],
+                ["POPD", "Restaura o valor anterior do diretório atual salvo por PUSHD."],
+                ["PRINT", "Imprime um arquivo de texto."],
+                ["PROMPT", "Altera o prompt de comando do B-Ariel."],
+                ["PUSHD", "Salva o diretório atual e o altera em seguida."],
+                ["RD", "Remove um diretório."],
+                ["RECOVER", "Recupera informações legíveis de um disco com defeito ou danificado."],
+                ["REM", "Grava comentários (observações) em arquivos em lotes ou no CONFIG.SYS."],
+                ["REN", "Altera o nome de um ou mais arquivos."],
+                ["RENAME", "Altera o nome de um ou mais arquivos."],
+                ["REPLACE", "Substitui arquivos."],
+                ["RMDIR", "Remove um diretório."],
+                ["ROBOCOPY", "Utilitário avançado para copiar arquivos e árvores de diretório"],
+                ["SET", "Exibe, define ou remove variáveis de ambiente do B-Ariel."],
+                ["SETLOCAL", "Inicia a localização de alterações de ambiente em um arquivo em lotes."],
+                ["SC", "Exibe ou configura serviços (processos em segundo plano)."],
+                ["SCHTASKS", "Agenda a execução de comandos e programas em um computador."],
+                ["SHIFT", "Altera a posição dos parâmetros substituíveis em um arquivo em lotes."],
+                ["SHUTDOWN", "Permite o desligamento local ou remoto adequado do computador."],
+                ["SORT", "Classifica a entrada."],
+                ["START", "Inicia uma janela separada para executar um programa ou comando especificado."],
+                ["SUBST", "Associa um caminho a uma letra de unidade."],
+                ["SYSTEMINFO", "Exibe a configuração e propriedades específicas da máquina."],
+                ["TASKLIST", "Exibe todas as tarefas em execução no momento, inclusive serviços."],
+                ["TASKKILL", "Termina ou interrompe um processo ou aplicativo em execução."],
+                ["TIME", "Exibe ou ajusta a hora do sistema."],
+                ["TITLE", "Define o título da janela para uma sessão do CMD.EXE."],
+                ["TREE", "Exibe graficamente a estrutura de diretórios de uma unidade ou caminho."],
+                ["TYPE", "Exibe o conteúdo de um arquivo de texto."],
+                ["VER", "Exibe a versão do B-Ariel."],
+                ["VERIFY", "Faz com que o B-Ariel verifique se os arquivos estão gravados corretamente em um disco."],
+                ["VOL", "Exibe o rótulo de volume e o número de série de um disco."],
+                ["XCOPY", "Copia arquivos e árvores de diretórios."],
+                ["WMIC", "Exibe informações WMI em um comando interativo do shell."]
+            ];
+
+            // Ajuda detalhada (HELP nome_do_comando) para os comandos já implementados
+            const USO = {
+                CD: "CD [/D] [caminho]\n  CD ..   volta um nível\n  CD \\    vai para a raiz\n  CD      mostra o diretório atual",
+                DIR: "DIR [caminho]",
+                MD: "MD caminho",
+                RD: "RD [/S] caminho\n  /S  remove também o conteúdo da pasta",
+                COPY: "COPY origem destino",
+                MOVE: "MOVE origem destino",
+                REN: "REN arquivo novo_nome",
+                DEL: "DEL arquivo",
+                TYPE: "TYPE arquivo",
+                FIND: "FIND [/I] \"texto\" arquivo\n  /I  ignora maiúsculas e minúsculas",
+                TREE: "TREE [caminho] [/F]\n  /F  mostra também os arquivos",
+                COLOR: "COLOR [fb]\n  Dígitos hexadecimais: f = fundo, b = texto.  Ex.: COLOR 0A\n  0 Preto  1 Azul  2 Verde  3 Água  4 Vermelho  5 Roxo  6 Amarelo  7 Branco\n  8 Cinza  9 Azul claro  A Verde claro  B Água claro  C Vermelho claro  D Lilás  E Amarelo claro  F Branco brilhante",
+                PROMPT: "PROMPT [texto]\n  $P caminho atual   $G >   $L <   $D data   $T hora   $$ cifrão\n  PROMPT sozinho restaura o padrão ($P$G)",
+                SET: "SET [variável[=valor]]"
+            };
+
+            // Sistema de arquivos virtual
+            const dir = (filhos = {}) => ({ tipo: "dir", filhos, data: new Date() });
+            const arq = (conteudo = "") => ({ tipo: "arq", conteudo, data: new Date() });
+
+            const raiz = dir({
+                user: dir({
+                    Breno: dir({
+                        Desktop: dir(),
+                        Documentos: dir(),
+                        Downloads: dir(),
+                    }),
+                    Public: dir()
+                }),
+                Windows: dir({ System32: dir() }),
+                "Arquivos de Programas": dir()
+            });
+
+            let cwd = ["user", "Breno"];
+            let formatoPrompt = "$P$G";
+            const env = {
+                USERNAME: "Breno",
+                COMPUTERNAME: "b-ariel",
+                OS: "SO_Ariel",
+                USERPROFILE: "C:\\user\\Breno",
+                SYSTEMROOT: "C:\\B-Ariel",
+                PATH: "C:\\B-Ariel\\System32;C:\\B-Ariel"
+            };
+            const historico = [];
+            let posicao = 0;
+
+            // Funções utilitárias
+            // Escreve uma linha na saída
+            const esc = (texto = "") => {
+                const linha = document.createElement("div");
+                linha.textContent = texto;
+                saida.appendChild(linha);
+            };
+
+            // Formatadores
+            // Junta as partes
+            const caminhoStr = (partes) => "C:\\" + partes.join("\\");
+            const pad = (n) => String(n).padStart(2, "0");
+            // Formata datas no padrão BR
+            const fmtData = (d) => `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
+            const fmtHora = (d) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+            // Calcula o tamanho de um arquivo em bytes
+            const tamanho = (no) => new TextEncoder().encode(no.conteudo).length;
+
+            // Procura um nome ignorando maiúsculas/minúsculas
+            const chave = (no, nome) =>
+                Object.keys(no.filhos).find(k => k.toLowerCase() === nome.toLowerCase());
+
+            // Converte o que é digitado em partes absolutas
+            function resolverCaminho(texto) {
+                const t = texto.replace(/^"|"$/g, "").trim().replace(/^[a-z]:/i, "");
+                const partes = /^[\\/]/.test(t) ? [] : [...cwd];
+                for (const p of t.split(/[\\/]+/)) {
+                    if (!p || p === ".") continue;
+                    if (p === "..") partes.pop(); else partes.push(p);
+                }
+                return partes;
+            }
+
+            // Anda pela árvore e devolver { no, partes }
+            // com a grafia real dos nomes
+            // Ou null se o caminho não existir
+            function localizar(texto) {
+                let no = raiz;
+                const reais = [];
+                for (const p of resolverCaminho(texto)) {
+                    if (no.tipo !== "dir") return null;
+                    const k = chave(no, p);
+                    if (!k) return null;
+                    reais.push(k);
+                    no = no.filhos[k];
+                }
+                return { no, partes: reais };
+            }
+
+            // Devolve a pasta que contém o item e o nome do item
+            // Usada por del, rd e ren, que precisam apagar ou renomear algo dentro de uma pasta
+            function pai(texto) {
+                const alvo = resolverCaminho(texto);
+                const nome = alvo.pop();
+                if (nome === undefined) return null;
+                const p = localizar("\\" + alvo.join("\\"));
+                return p && p.no.tipo === "dir" ? { no: p.no, nome, partes: p.partes } : null;
+            }
+
+            // Verifica se o cwd está dentro daquela pasta, para impedir rd na pasta em que você está
+            const emUso = (partes) =>
+                cwd.slice(0, partes.length).join("\\").toLowerCase() === partes.join("\\").toLowerCase();
+
+            // Decide onde um copy/move vai pôr o arquivo
+            // Se o destino é uma pasta, usa o nome original dentro dela, senão, usa o nome digitado
+            function destino(nomeOrigem, texto) {
+                const d = localizar(texto);
+                if (d && d.no.tipo === "dir") return { no: d.no, nome: nomeOrigem };
+                return pai(texto);
+            }
+
+            // Formar texto do HELP
+            // Nome do comando fica numa coluna de 15 caracteres
+            // Descrição é quebrada em linhas de até 63 caracteres, com recuo nas continuações
+            function quebrar(texto, largura) {
+                const linhas = [];
+                let atual = "";
+                for (const palavra of texto.split(" ")) {
+                    if ((atual + " " + palavra).trim().length > largura) {
+                        linhas.push(atual);
+                        atual = palavra;
+                    } else {
+                        atual = (atual + " " + palavra).trim();
+                    }
+                }
+                linhas.push(atual);
+                return linhas;
+            }
+
+            function listaAjuda() {
+                const saidaTxt = [
+                    "Para obter mais informações sobre um comando específico, digite HELP nome_do_comando"
+                ];
+                for (const [nome, desc] of AJUDA) {
+                    quebrar(desc, 63).forEach((l, i) =>
+                        saidaTxt.push((i === 0 ? nome.padEnd(15) : " ".repeat(15)) + l));
+                }
+                return saidaTxt.join("\n");
+            }
+
+            // Monta o prompt trocando as variáveis do caminho atual, data, hora e o símbolo do cifrão ($).
+            function getPrompt() {
+                const agora = new Date();
+                return formatoPrompt
+                    .replace(/\$P/gi, caminhoStr(cwd))
+                    .replace(/\$G/gi, ">")
+                    .replace(/\$L/gi, "<")
+                    .replace(/\$D/gi, fmtData(agora))
+                    .replace(/\$T/gi, agora.toLocaleTimeString("pt-BR"))
+                    .replace(/\$\$/g, "$");
+            }
+
+            const atualizarPrompt = () => { promptEl.textContent = getPrompt(); };
+
+            // Registro de comandos
+            const cmds = {};
+            const def = (nomes, fn) => nomes.split(" ").forEach(n => (cmds[n] = fn));
+
+            // Integração com a página principal
+            let pagina = null;
+            try { if (window.parent !== window && window.parent.files) pagina = window.parent; } catch { }
+
+            const achaPrograma = (nome) =>
+                Object.keys(pagina?.files ?? {}).find(k => k.toLowerCase() === nome.toLowerCase());
+
+            for (const nome of Object.keys(pagina?.files ?? {})) {
+                raiz.filhos.user.filhos.Breno.filhos.Desktop.filhos[nome + ".lnk"] =
+                    Object.assign(arq(""), { atalho: nome });
+            }
+
+            // Comandos implementados
+            def("start", ({ rest }) => {
+                const alvo = rest.trim().replace(/^"|"$/g, "").replace(/\.lnk$/i, "");
+                if (!pagina) return esc("A página principal não está disponível.");
+                const nome = achaPrograma(alvo);
+                if (!nome) return esc(`O sistema não pode encontrar o arquivo ${alvo}.`);
+                pagina.createWindow(nome);
+            });
+
+            def("help", ({ pos }) => {
+                if (!pos.length) return esc(listaAjuda());
+                const nome = pos[0].toUpperCase();
+                const item = AJUDA.find(([n]) => n === nome);
+                if (!item) return esc(`Esse comando não é suportado pelo utilitário de ajuda. Tente ${nome} /?`);
+                esc(item[1] + (USO[nome] ? "\n\n" + USO[nome] : ""));
+            });
+
+            def("cls", () => { saida.innerHTML = ""; });
+
+            def("cd chdir", ({ rest }) => {
+                const alvo = rest.replace(/^\s*\/d\s*/i, "").trim().replace(/^"|"$/g, "");
+                if (!alvo) return esc(caminhoStr(cwd));
+                const r = localizar(alvo);
+                if (!r) return esc("O sistema não pode encontrar o caminho especificado.");
+                if (r.no.tipo !== "dir") return esc("O nome do diretório é inválido.");
+                cwd = r.partes;
+            });
+
+            def("dir", ({ pos }) => {
+                const r = localizar(pos[0] ?? ".");
+                if (!r) return esc("Arquivo não encontrado");
+                let itens;
+                if (r.no.tipo === "dir") {
+                    const ordenar = (a, b) => a[0].localeCompare(b[0], "pt-BR");
+                    const todos = Object.entries(r.no.filhos);
+                    const pastas = todos.filter(([, n]) => n.tipo === "dir").sort(ordenar);
+                    const arquivos = todos.filter(([, n]) => n.tipo === "arq").sort(ordenar);
+                    const pontos = r.partes.length ? [[".", r.no], ["..", r.no]] : [];
+                    itens = [...pontos, ...pastas, ...arquivos];
+                } else {
+                    itens = [[r.partes[r.partes.length - 1], r.no]];
+                }
+                const linhas = [
+                    " O volume na unidade B é b-ariel",
+                    " O Número de Série do Volume é Ariel-67",
+                    "",
+                    ` Pasta de ${caminhoStr(r.no.tipo === "dir" ? r.partes : r.partes.slice(0, -1))}`,
+                    ""
+                ];
+                let nArq = 0, nPastas = 0, bytes = 0;
+                for (const [nome, no] of itens) {
+                    const data = `${fmtData(no.data)}  ${fmtHora(no.data)}`;
+                    if (no.tipo === "dir") {
+                        nPastas++;
+                        linhas.push(`${data}    <DIR>          ${nome}`);
+                    } else {
+                        const t = tamanho(no);
+                        nArq++; bytes += t;
+                        linhas.push(`${data} ${t.toLocaleString("pt-BR").padStart(17)} ${nome}`);
+                    }
+                }
+                linhas.push(
+                    `${String(nArq).padStart(16)} arquivo(s) ${bytes.toLocaleString("pt-BR").padStart(14)} bytes`,
+                    `${String(nPastas).padStart(16)} pasta(s)  ${(48318382080).toLocaleString("pt-BR").padStart(15)} bytes disponíveis`
+                );
+                esc(linhas.join("\n"));
+            });
+
+            def("md mkdir", ({ pos }) => {
+                if (!pos.length) return esc("A sintaxe do comando está incorreta.");
+                for (const p of pos) {
+                    let no = raiz, criou = false, erro = false;
+                    for (const parte of resolverCaminho(p)) {
+                        const k = chave(no, parte);
+                        if (k) {
+                            no = no.filhos[k];
+                            if (no.tipo !== "dir") { erro = true; break; }
+                        } else {
+                            no.filhos[parte] = dir();
+                            no = no.filhos[parte];
+                            criou = true;
+                        }
+                    }
+                    if (erro || !criou) esc(`Já existe uma subpasta ou um arquivo ${p}.`);
+                }
+            });
+
+            def("rd rmdir", ({ pos, flags }) => {
+                if (!pos.length) return esc("A sintaxe do comando está incorreta.");
+                for (const p of pos) {
+                    const s = pai(p);
+                    const k = s && chave(s.no, s.nome);
+                    if (!k) { esc("O sistema não pode encontrar o arquivo especificado."); continue; }
+                    const alvo = s.no.filhos[k];
+                    if (alvo.tipo !== "dir") { esc("O nome do diretório é inválido."); continue; }
+                    if (emUso([...s.partes, k])) {
+                        esc("O processo não pode acessar o arquivo pois ele está sendo usado por outro processo.");
+                        continue;
+                    }
+                    if (Object.keys(alvo.filhos).length && !flags.has("s")) {
+                        esc("O diretório não está vazio.");
+                        continue;
+                    }
+                    delete s.no.filhos[k];
+                }
+            });
+
+            def("type more", ({ pos }) => {
+                if (!pos.length) return esc("A sintaxe do comando está incorreta.");
+                for (const p of pos) {
+                    const r = localizar(p);
+                    if (!r) esc("O sistema não pode encontrar o arquivo especificado.");
+                    else if (r.no.tipo === "dir") esc("Acesso negado.");
+                    else esc(r.no.conteudo);
+                }
+            });
+
+            def("copy move", ({ pos, nome }) => {
+                if (pos.length < 2) return esc("A sintaxe do comando está incorreta.");
+                const orig = localizar(pos[0]);
+                if (!orig || orig.no.tipo !== "arq") return esc("O sistema não pode encontrar o arquivo especificado.");
+                const nomeOrig = orig.partes[orig.partes.length - 1];
+                const dest = destino(nomeOrig, pos[1]);
+                if (!dest) return esc("O sistema não pode encontrar o caminho especificado.");
+                const k = chave(dest.no, dest.nome) ?? dest.nome;
+                if (dest.no.filhos[k]?.tipo === "dir") return esc("Acesso negado.");
+                if (nome === "move") {
+                    const s = pai(pos[0]);
+                    delete s.no.filhos[nomeOrig];
+                    dest.no.filhos[k] = orig.no;
+                    esc("        1 arquivo(s) movido(s).");
+                } else {
+                    dest.no.filhos[k] = arq(orig.no.conteudo);
+                    esc("        1 arquivo(s) copiado(s).");
+                }
+            });
+
+            def("ren rename", ({ pos }) => {
+                if (pos.length < 2) return esc("A sintaxe do comando está incorreta.");
+                const s = pai(pos[0]);
+                const k = s && chave(s.no, s.nome);
+                if (!k) return esc("O sistema não pode encontrar o arquivo especificado.");
+                if (/[\\/]/.test(pos[1])) return esc("A sintaxe do comando está incorreta.");
+                if (chave(s.no, pos[1])) return esc("Um nome de arquivo duplicado existe ou o arquivo não pode ser encontrado.");
+                s.no.filhos[pos[1]] = s.no.filhos[k];
+                delete s.no.filhos[k];
+            });
+
+            def("del erase", ({ pos }) => {
+                if (!pos.length) return esc("A sintaxe do comando está incorreta.");
+                for (const p of pos) {
+                    const s = pai(p);
+                    const k = s && chave(s.no, s.nome);
+                    if (!k || s.no.filhos[k].tipo !== "arq") {
+                        esc(`Não foi possível encontrar ${caminhoStr(resolverCaminho(p))}`);
+                        continue;
+                    }
+                    delete s.no.filhos[k];
+                }
+            });
+
+            def("echo", ({ rest }) => {
+                const t = rest.replace(/^[ .]/, "");
+                if (!rest.trim()) return esc("ECHO está ativado.");
+                if (/^(on|off)$/i.test(t.trim())) return;
+                esc(t);
+            });
+
+            def("find", ({ args, flags }) => {
+                const nao = args.filter(a => !/^\/[a-z?]$/i.test(a));
+                const termo = nao[0];
+                if (!termo) return esc("FIND: Parâmetro de formato incorreto");
+                const ci = flags.has("i");
+                for (const p of nao.slice(1)) {
+                    const r = localizar(p);
+                    if (!r || r.no.tipo !== "arq") { esc(`FIND: ${p}: O sistema não pode encontrar o arquivo especificado.`); continue; }
+                    esc(`\n---------- ${p.toUpperCase()}`);
+                    r.no.conteudo.split("\n").forEach(l => {
+                        if (ci ? l.toLowerCase().includes(termo.toLowerCase()) : l.includes(termo)) esc(l);
+                    });
+                }
+            });
+
+            def("tree", ({ pos, flags }) => {
+                const r = localizar(pos[0] ?? ".");
+                if (!r || r.no.tipo !== "dir") return esc("Caminho de pasta inválido");
+                const linhas = ["Listagem de caminhos de pasta", "O número de série do volume é Ariel-67", caminhoStr(r.partes)];
+                const rec = (no, pref) => {
+                    const itens = Object.entries(no.filhos)
+                        .filter(([, n]) => n.tipo === "dir" || flags.has("f"))
+                        .sort((a, b) => a[0].localeCompare(b[0], "pt-BR"));
+                    itens.forEach(([nome, n], i) => {
+                        const ultimo = i === itens.length - 1;
+                        linhas.push(pref + (ultimo ? "\\---" : "+---") + nome);
+                        if (n.tipo === "dir") rec(n, pref + (ultimo ? "    " : "|   "));
+                    });
+                };
+                rec(r.no, "");
+                if (linhas.length === 3) linhas.push("Não existem subpastas");
+                esc(linhas.join("\n"));
+            });
+
+            def("date", () => {
+                const dias = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+                const d = new Date();
+                esc(`A data atual é: ${dias[d.getDay()]} ${fmtData(d)}`);
+            });
+
+            def("time", () => {
+                const d = new Date();
+                const cs = pad(Math.floor(d.getMilliseconds() / 10));
+                esc(`A hora atual é: ${d.toLocaleTimeString("pt-BR")},${cs}`);
+            });
+
+            def("ver", () => esc("\nMicrosoft B-Ariel [versão 10.0.19045.3693]"));
+            def("vol", () => esc(" O volume na unidade B é b-ariel\n O Número de Série do Volume é Ariel-67"));
+            def("hostname", () => esc(env.COMPUTERNAME.toLowerCase()));
+            def("whoami", () => esc(`${env.COMPUTERNAME.toLowerCase()}\\${env.USERNAME.toLowerCase()}`));
+            def("title", ({ rest }) => { document.title = rest.trim(); });
+
+            def("color", ({ pos }) => {
+                const cores = ["#000000", "#0000aa", "#00aa00", "#00aaaa", "#aa0000", "#aa00aa", "#aaaa00", "#c0c0c0",
+                    "#808080", "#5555ff", "#00ff00", "#55ffff", "#ff5555", "#ff55ff", "#ffff55", "#ffffff"];
+                const root = document.documentElement.style;
+                if (!pos.length) { root.setProperty("--bg", "#000000"); root.setProperty("--fg", "#00ff00"); return; }
+                if (!/^[0-9a-f]{1,2}$/i.test(pos[0])) return esc("A sintaxe do comando está incorreta.");
+                const v = pos[0].padStart(2, "0");
+                const fundo = parseInt(v[0], 16), texto = parseInt(v[1], 16);
+                if (fundo === texto) return;
+                root.setProperty("--bg", cores[fundo]);
+                root.setProperty("--fg", cores[texto]);
+            });
+
+            def("prompt", ({ rest }) => {
+                formatoPrompt = rest.trim() || "$P$G";
+            });
+
+            def("set", ({ rest }) => {
+                const t = rest.trim();
+                if (!t) return esc(Object.keys(env).sort().map(k => `${k}=${env[k]}`).join("\n"));
+                if (t.includes("=")) {
+                    const i = t.indexOf("=");
+                    const nome = t.slice(0, i).trim().toUpperCase();
+                    const valor = t.slice(i + 1);
+                    if (!nome) return esc("A sintaxe do comando está incorreta.");
+                    if (valor) env[nome] = valor; else delete env[nome];
+                    return;
+                }
+                const achadas = Object.keys(env).filter(k => k.startsWith(t.toUpperCase()));
+                if (!achadas.length) return esc(`A variável de ambiente ${t} não está definida`);
+                esc(achadas.map(k => `${k}=${env[k]}`).join("\n"));
+            });
+
+            def("path", ({ rest }) => {
+                const t = rest.trim();
+                if (!t) return esc(`PATH=${env.PATH}`);
+                env.PATH = t.replace(/^=/, "");
+            });
+
+            def("systeminfo", () => esc([
+                `Nome do host:                  ${env.COMPUTERNAME}`,
+                "Nome do sistema operacional:   B-Ariel 10 Pro (simulado)",
+                "Versão do sistema:             67 Compilação 67",
+                "Fabricante do sistema:         Breno Ariel.",
+                "Tipo de sistema:               x64-based PC",
+                "Idioma do sistema:             pt-br;Português (Brasil)"
+            ].join("\n")));
+
+            def("tasklist", () => esc([
+                "Nome da imagem                Núm. PID Nome da sessão",
+                "========================= ======== ================",
+                "System Idle Process              0 Services",
+                "System                           4 Services",
+                "explorer.exe                  4120 Console",
+                "navegador.exe                 5588 Console",
+                "terminal.exe                  7012 Console",
+                "cmd.exe                       7240 Console"
+            ].join("\n")));
+
+            def("exit", () => {
+                esc("Sessão encerrada.");
+                entrada.disabled = true;
+                // Avisa a página principal para fechar a janela (veja o listener no desktop)
+                if (window.parent !== window) window.parent.postMessage({ tipo: "fechar-janela" }, "*");
+            });
+
+            // Interpretador
+            function executar(linhaOriginal) {
+                // Expande %VARIAVEIS%
+                const linha = linhaOriginal
+                    .replace(/%([^%]+)%/g, (m, k) => env[k.toUpperCase()] ?? m)
+                    .trim();
+
+                if (!linha || /^rem(\s|$)/i.test(linha) || linha.startsWith("::")) return;
+
+                if (/^[a-z]:$/i.test(linha)) {
+                    if (linha[0].toUpperCase() !== "C") esc("O sistema não pode encontrar a unidade especificada.");
+                    return;
+                }
+
+                // Digitar o nome de um programa (ou atalho .lnk) abre a janela
+                const prog = achaPrograma(linha.replace(/\.lnk$/i, ""));
+                if (prog && !cmds[linha.toLowerCase()]) return pagina.createWindow(prog);
+
+                const m = linha.match(/^([a-z]+)(.*)$/i);
+                const token = linha.split(/\s+/)[0];
+                const nome = m ? m[1].toLowerCase() : "";
+                const rest = m ? m[2] : "";
+
+                const existe = AJUDA.some(([n]) => n === nome.toUpperCase());
+                if (!m || (!cmds[nome] && !existe)) {
+                    return esc(`'${token}' não é reconhecido como um comando interno ou externo,\num programa operável ou um arquivo em lotes.`);
+                }
+
+                const args = (rest.match(/"[^"]*"|\S+/g) ?? []).map(a => a.replace(/"/g, ""));
+
+                // NOME /?  ->  HELP NOME
+                if (args.includes("/?") && nome !== "help") return cmds.help({ pos: [nome] });
+
+                if (!cmds[nome]) {
+                    return esc(`O comando ${nome.toUpperCase()} ainda não foi implementado neste simulador.`);
+                }
+
+                const isFlag = (a) => /^\/[a-z]$/i.test(a);
+                const flags = new Set(args.filter(isFlag).map(a => a.slice(1).toLowerCase()));
+                const pos = args.filter(a => !isFlag(a));
+
+                cmds[nome]({ nome, rest, args, pos, flags });
+            }
+
+            /* ============ Eventos ============ */
+            entrada.addEventListener("keydown", (e) => {
+                if (e.key === "Enter") {
+                    const comando = entrada.value;
+                    esc(getPrompt() + comando);
+                    if (comando.trim()) historico.push(comando);
+                    posicao = historico.length;
+                    try {
+                        executar(comando);
+                    } catch (erro) {
+                        console.error(erro);
+                        esc("Erro interno do simulador.");
+                    }
+                    entrada.value = "";
+                    atualizarPrompt();
+                    entrada.scrollIntoView({ block: "end" });
+                } else if (e.key === "ArrowUp") {
+                    e.preventDefault();
+                    if (posicao > 0) entrada.value = historico[--posicao];
+                } else if (e.key === "ArrowDown") {
+                    e.preventDefault();
+                    posicao = Math.min(posicao + 1, historico.length);
+                    entrada.value = historico[posicao] ?? "";
+                }
+            });
+
+            terminal.addEventListener("click", () => entrada.focus());
+
+            /* ============ Início ============ */
+            esc("B-Ariel Terminal [versão 67]\n(c) B-Ariel. Todos os direitos reservados.\n");
+            atualizarPrompt();
+            entrada.focus();
+        })();
+    </script>
+</body>
+
+</html>

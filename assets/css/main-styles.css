@@ -1,0 +1,1050 @@
+/*----------*----------*----------*/
+
+/* Importação de fontes tipográficas - typeface
+*/
+@font-face {
+    font-family: "brasilero";
+    src: url("/assets/fonts/brasilero/brasilero.otf") format("opentype");
+}
+
+@font-face {
+    font-family: "cabelelera";
+    src: url("/assets/fonts/cabelelera/cabelelera.otf") format("opentype");
+}
+
+/* Fonte do: Título
+*/
+@font-face {
+    font-family: "lemonada";
+    src: url("/assets/fonts/lemonada/lemonada-variable-font_wght.ttf") format("truetype");
+}
+
+/* Fonte do: Corpo do Texto
+*/
+@font-face {
+    font-family: "delius";
+    src: url("/assets/fonts/delius/delius-regular.ttf") format("truetype");
+}
+
+/* Fonte do: Rodapé
+*/
+@font-face {
+    font-family: "po-de-guarana";
+    src: url("/assets/fonts/po-de-guarana/po-de-guarana.ttf") format("truetype");
+}
+
+/*----------*----------*----------*/
+
+* {
+    box-sizing: border-box;
+}
+
+/* CSS da estrutura: index.html e adjacentes
+*/
+body.home {
+    font-family: "delius";
+    font-style: normal;
+    margin: 0;
+    padding: 0;
+    background-color: rgb(100, 100, 100);
+}
+
+.home header {
+    font-family: "delius";
+    background: rgb(50, 50, 50);
+    color: rgb(255, 255, 255);
+    text-align: center;
+    padding: clamp(0.3rem, 1.3vw, 1.5rem);
+    font-size: clamp(1rem, 2vw, 3rem);
+}
+
+/* Formatação do "CONTAINER PRINCIPAL"
+*/
+.home main.container {
+    text-align: justify;
+    width: 90%;
+    margin: auto;
+    padding: auto;
+    overflow: hidden;
+}
+
+/* Formatação das "PÁGINAS"
+*/
+.home .page {
+    background: rgb(240, 240, 200);
+    font-size: clamp(1rem, 2vw, 3rem);
+    padding: clamp(1rem, 2vw, 3rem);
+    margin: clamp(1rem, 2vw, 3rem);
+    border-radius: clamp(0.5rem, 2vw, 1.5rem);
+    box-shadow: 0 0 1vw rgb(0, 0, 0);
+}
+
+/* Formatação do "LOGOTIPO"
+*/
+body.home header .mark {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: clamp(0.5rem, 2vw, 2rem);
+    margin: 0;
+    filter: drop-shadow(0 0 1vw rgb(0, 0, 0));
+}
+
+body.home header .mark a {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+}
+
+body.home header .mark em {
+    margin: 0;
+    color: rgb(255, 255, 255);
+    font-size: clamp(2rem, 4vw, 6rem);
+}
+
+body.home header .mark .icon-flip {
+    position: relative;
+    display: flex;
+    flex: 0 0 clamp(2.5rem, 5vw, 4rem);
+    aspect-ratio: 1;
+    perspective: 40rem;
+}
+
+body.home header .mark .icon-flip img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    backface-visibility: hidden;
+    transition: transform 3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.home header .mark a .icon-flip .icon-front {
+    animation: girar-frente 3s linear infinite;
+}
+
+body.home header .mark a .icon-flip .icon-back {
+    animation: girar-verso 3s linear infinite;
+}
+
+@keyframes girar-frente {
+    from {
+        transform: rotateY(0deg);
+    }
+
+    to {
+        transform: rotateY(360deg);
+    }
+}
+
+@keyframes girar-verso {
+    from {
+        transform: rotateY(180deg);
+    }
+
+    to {
+        transform: rotateY(540deg);
+    }
+}
+
+/* Formatação dos "TÍTULOS"
+*/
+body.home main.container h1,
+body.home main.container h2,
+body.home main.container h3,
+body.home main.container h4,
+body.home main.container h5,
+body.home main.container h6 {
+    font-size: clamp(1rem, 2vw, 3rem);
+    font-family: "lemonada";
+    font-style: italic;
+}
+
+/* Formatação dos "LINKS DO CABEÇALHO"
+*/
+.home .links-header {
+    display: flex;
+    cursor: pointer;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.home .links-header a {
+    background: rgb(120, 120, 120);
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+    width: auto;
+    padding: clamp(1rem, 3vw, 2rem);
+    margin: clamp(1rem, 3vw, 2rem);
+    border-radius: clamp(0.5rem, 2vw, 1.5rem);
+    transition: all 1.5s ease;
+}
+
+.home .links-header a:hover {
+    background: rgb(200, 200, 200);
+    color: rgb(0, 0, 0);
+    transform: scale(1.1);
+    animation: to-rotate 2s ease;
+}
+
+@keyframes to-rotate {
+    0% {
+        transform: scale(1.1) rotate(0deg);
+    }
+
+    30% {
+        transform: scale(1.2) rotate(5deg);
+    }
+
+    60% {
+        transform: scale(1.2) rotate(-5deg);
+    }
+
+    90% {
+        transform: scale(1.1) rotate(5deg);
+    }
+}
+
+/* Formatação do "RODAPÉ"
+*/
+body.home footer {
+    background: rgb(50, 50, 50);
+    color: rgb(255, 255, 255);
+    font-family: "po-de-guarana";
+    font-size: clamp(1rem, 2vw, 3rem);
+    padding: 1rem;
+}
+
+footer #footer-main,
+footer #footer-secondary {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0.5rem;
+}
+
+footer #footer-secondary ul {
+    list-style: none;
+}
+
+/* Formatação dos "LINKS DO RODAPE"
+*/
+footer .links-footer a {
+    position: relative;
+    display: inline-block;
+    z-index: 1;
+    overflow: hidden;
+    color: rgb(0, 150, 255);
+    transition: 0.5s ease;
+    text-decoration: none;
+    margin-bottom: 1rem;
+}
+
+footer .links-footer a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 255, 255, 0.5);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s ease-in-out;
+    z-index: -1;
+}
+
+footer .links-footer a:hover::before {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+footer .links-footer a:hover {
+    color: rgb(255, 255, 255);
+    transition: 0.5s ease;
+}
+
+/* Formatação dos "LINKS DAS PÁGINAS"
+*/
+.home .links-page {
+    display: flex;
+    cursor: pointer;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: start;
+    align-items: flex-start;
+}
+
+.home .links-page a:hover {
+    background: rgb(70, 130, 180);
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+    box-shadow: none;
+}
+
+/* Formatação dos "LINKS DAS PÁGINAS: NÃO SELECIONADAS"
+*/
+.home .links-page-no-selected a {
+    background: rgb(25, 25, 100);
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+    padding: 2vw;
+    margin: 2vw;
+    width: auto;
+    border-radius: 1vw;
+    transition: all 0.5s ease;
+}
+
+/* Formatação dos "LINKS DAS PÁGINAS: SELECIONADAS"
+*/
+.home .links-page-selected a {
+    background: rgba(0, 0, 0, 0);
+    color: rgb(25, 25, 100);
+    text-decoration: none;
+    padding: 2vw;
+    margin: 2vw;
+    width: auto;
+    border-radius: 1vw;
+    box-shadow: inset 0 0 0 1vw rgb(25, 25, 100);
+    transition: all 0.5s ease;
+}
+
+
+/* Formatação dos "LINKS NORMAIS"
+*/
+.home .links-normal a,
+.my-links .links-normal a {
+    cursor: pointer;
+    color: rgb(0, 0, 255);
+    text-decoration: none;
+    transition: color 0.5s ease;
+}
+
+.home .links-normal a:hover,
+.my-links .links-normal a:hover {
+    color: rgb(255, 0, 0);
+}
+
+/* Formatação do "BLOCO DE CÓDIGO" - PrismJS
+Foi feita pela biblioteca de destaque de sintaxe leve e extensível para a web, PrismJS
+*/
+.home .code-example,
+.home .code-example * {
+    font-size: revert !important;
+    font-family: revert !important;
+}
+
+/* Formatação das "IMAGENS"
+*/
+.home .image img {
+    display: block;
+    margin: 0 auto;
+    width: clamp(30%, 50%, 100%);
+    height: auto;
+}
+
+/* Formatação das "LISTAS NÃO ORDENADAS" - ul e li
+*/
+.home .container .page .about ul {
+    margin: 0.5rem;
+    padding: 0.5rem;
+    background: rgb(10, 20, 30);
+    border-radius: 0.5rem;
+    box-shadow: 0 0 1vw rgb(0, 0, 0);
+}
+
+.home .container .page .about ul li {
+    margin: 0.5rem 0.5rem 0rem 0.5rem;
+    padding: 0.5rem 0.5rem 0rem 1rem;
+    font-weight: bold;
+    color: rgb(0, 150, 255);
+    list-style: none;
+    border-left: 0.5vw solid rgb(0, 150, 255);
+    transition: all 0.5s ease;
+}
+
+.home .container .page .about ul li:hover {
+    color: rgb(255, 255, 255);
+    background: rgb(0, 100, 200);
+    border-left: 1vw solid rgb(255, 255, 255);
+}
+
+/* Formatação das "LISTAS, TERMO E DESCRIÇÃO DA DEFINIÇÃO" - dl, dt e dd
+*/
+.home .container .page dl {
+    margin: 0.5rem;
+    padding: 0.5rem;
+    background: rgb(10, 20, 30);
+    border-radius: 0.5rem;
+    box-shadow: 0 0 1vw rgb(0, 0, 0);
+}
+
+.home .container .page dl dt {
+    margin: 0.5rem 0.5rem 0rem 0.5rem;
+    padding: 0.5rem 0.5rem 0rem 1rem;
+    font-weight: bold;
+    color: rgb(0, 150, 255);
+    border-left: 0.5vw solid rgb(0, 150, 255);
+    transition: all 0.5s ease;
+}
+
+.home .container .page dl dd {
+    margin: 0rem 0.5rem 3rem 0.5rem;
+    padding: 0.5rem;
+    color: rgb(255, 255, 255);
+    background: rgb(30, 40, 50);
+    border-radius: 0.5rem;
+    transition: all 0.5s ease;
+}
+
+.home .container .page dl dt:hover,
+.home .container .page dl dt:has(+ dd:hover) {
+    color: rgb(255, 255, 255);
+    background: linear-gradient(90deg,
+            rgba(0, 100, 200, 1) 0%,
+            rgba(0, 100, 200, 0.6) 35%,
+            rgba(0, 100, 200, 0.3) 75%,
+            rgba(0, 100, 200, 0) 100%);
+    border-left: 1vw solid rgb(255, 255, 255);
+}
+
+.home .container .page dl dt:hover+dd,
+.home .container .page dl dd:hover {
+    background: rgb(50, 60, 70);
+}
+
+/* Formatação dos "DETALHES E SUMÁRIOS" - details e summary
+*/
+.home .details {
+    padding: 1vw;
+    margin: 1vw;
+    border: 1vw solid rgba(0, 0, 0, 0);
+    border-radius: 1vw;
+    font-size: clamp(1rem, 2vw, 3rem);
+    transition: all 0.5s ease;
+}
+
+.home .summary {
+    display: flex;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.5s ease;
+    font-size: clamp(1rem, 2vw, 3rem);
+}
+
+.home .summary::marker {
+    display: none;
+}
+
+.home .summary-underlined::before,
+.home .summary-rectangular::before {
+    content: ">";
+    transition: all 0.5s ease;
+    margin-right: 0.5rem;
+    padding: 0.5rem;
+}
+
+.home .details-underlined[open]>.summary-underlined::before,
+.home .details-rectangular[open]>.summary-rectangular::before {
+    transform: rotate(90deg);
+}
+
+/* Formatação do "DETALHE E SUMÁRIO: SUBLINHADO"
+*/
+.home .details-underlined {
+    color: inherit;
+    border-color: transparent;
+    width: 90%;
+}
+
+.home .details-underlined>.summary-underlined:hover,
+.home .details-underlined[open]>.summary-underlined:hover {
+    color: rgb(0, 0, 255);
+}
+
+.home .details-underlined[open]>.summary-underlined:hover {
+    border-bottom: 1vw solid rgb(0, 0, 255);
+}
+
+.home .details-underlined[open]>.summary-underlined {
+    color: rgb(255, 0, 0);
+    border-bottom: 1vw solid rgb(255, 0, 0);
+}
+
+/* Formatação do "DETALHE E SUMÁRIO: RETANGULAR"
+*/
+.home .details-rectangular {
+    color: inherit;
+    border-color: rgb(0, 0, 0);
+}
+
+.home .details-rectangular[open] {
+    border-color: rgb(255, 0, 0);
+}
+
+.home .details-rectangular:hover,
+.home.details-rectangular[open]:hover {
+    border-color: rgb(0, 0, 255);
+}
+
+/* Formatação das "TABELAS"
+*/
+.responsive-table {
+    overflow-x: scroll;
+    -webkit-overflow-scrolling: touch;
+}
+
+.information-table {
+    margin: 0.3rem;
+    padding: 0.3rem;
+    border: 0.3rem dashed rgb(0, 0, 0);
+    border-collapse: separate;
+    text-align: center;
+    background-color: rgb(10, 20, 30);
+    color: rgb(255, 255, 255);
+    width: 100%;
+    table-layout: auto;
+}
+
+.information-table caption {
+    border: 0.3rem dotted rgb(128, 128, 128);
+    background-color: rgb(10, 20, 30);
+}
+
+.information-table thead tr th {
+    border: 0.3rem double rgb(0, 0, 0);
+    background-color: rgb(50, 60, 70);
+    color: rgb(0, 150, 255);
+}
+
+.information-table tbody tr th {
+    border: 0.3rem double rgb(0, 0, 0);
+    background-color: rgb(30, 40, 50);
+    color: rgb(0, 150, 255);
+}
+
+.information-table tbody tr td {
+    border: 0.3rem solid rgb(0, 0, 0);
+    background-color: rgb(30, 40, 50);
+}
+
+.information-table tbody tr td ul li {
+    list-style: none;
+    text-align: justify;
+    margin: 0;
+}
+
+.information-table tfoot tr td {
+    border: 0.3rem dotted rgb(128, 128, 128);
+    text-align: justify;
+}
+
+.information-table tbody tr th[scope="row"] {
+    background-color: rgb(50, 60, 70);
+}
+
+/* Formatação da "LINHA DO TEMPO"
+*/
+.timeline {
+    container-type: inline-size;
+    width: calc(100% - 1rem);
+    box-sizing: border-box;
+    position: relative;
+    margin: 0.5rem;
+    padding: 0.7rem;
+    background: rgb(10, 20, 30);
+    border-radius: 0.5rem;
+    box-shadow: 0 0 1vw rgb(0, 0, 0);
+}
+
+.timeline::after {
+    content: '';
+    position: absolute;
+    width: 0.3rem;
+    background-color: rgb(0, 255, 255);
+    top: 4rem;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+}
+
+.container-timeline {
+    padding: 0.7rem 3rem;
+    position: relative;
+    background-color: inherit;
+    width: 50%;
+}
+
+.container-timeline::after {
+    content: '';
+    position: absolute;
+    width: 1.5rem;
+    height: 1.5rem;
+    right: -0.7rem;
+    background-color: rgb(0, 0, 255);
+    border: 0.25rem solid rgb(0, 255, 255);
+    top: 1rem;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.left-timeline {
+    left: 0;
+}
+
+.right-timeline {
+    left: 50%;
+}
+
+.left-timeline::before {
+    content: " ";
+    height: 0;
+    position: absolute;
+    top: 1.5rem;
+    width: 0;
+    z-index: 1;
+    right: 2rem;
+    border: solid;
+    border-width: 1rem 0 1rem 1rem;
+    border-color: transparent transparent transparent rgb(0, 150, 255);
+}
+
+.right-timeline::before {
+    content: " ";
+    height: 0;
+    position: absolute;
+    top: 1.5rem;
+    width: 0;
+    z-index: 1;
+    left: 2rem;
+    border: solid;
+    border-width: 1rem 1rem 1rem 0;
+    border-color: transparent rgb(0, 150, 255) transparent transparent;
+}
+
+.right-timeline::after {
+    left: -1rem;
+}
+
+.content-timeline {
+    background-color: rgb(0, 150, 255);
+    color: rgb(255, 255, 255);
+    font-weight: bold;
+    position: relative;
+    padding: clamp(1rem, 2vw, 2rem);
+    border-radius: 0.5rem;
+}
+
+@container (max-width: 40rem) {
+    .timeline::after {
+        left: 1.5rem;
+        transform: none;
+    }
+
+    .container-timeline {
+        width: 100%;
+        left: 0;
+        padding: 0.7rem 0.7rem 0.7rem 4rem;
+    }
+
+    .left-timeline::after,
+    .right-timeline::after {
+        left: 0.5rem;
+        right: auto;
+    }
+
+    .left-timeline::before,
+    .right-timeline::before {
+        left: 3rem;
+        right: auto;
+        border-width: 1rem 1rem 1rem 0;
+        border-color: transparent rgb(0, 150, 255) transparent transparent;
+    }
+
+    .right-timeline {
+        left: 0;
+    }
+}
+
+/* Formatação da "SEÇÃO DE CONTATOS" - address
+*/
+.home .container .page address {
+    margin: 0.5rem;
+    padding: 0.5rem;
+    background: rgb(10, 20, 30);
+    border-radius: 0.5rem;
+    box-shadow: 0 0 1vw rgb(0, 0, 0);
+}
+
+.home .container .page address img {   
+    width: clamp(2rem, 3vw, 4rem);
+    height: clamp(2rem, 3vw, 4rem);
+}
+
+.home .container .page address a{
+    color: rgb(0, 255, 255);
+    text-decoration: underline rgb(0, 255, 255);
+    transition: color 0.5s ease;
+}
+
+.home .container .page address a:hover{
+    color: rgb(255, 0, 0);
+}
+
+
+/* Formatação da "ALTERNAÇÃO DE VISUALIZAÇÃO"
+*/
+.home .view-toggle button {
+    display: inline-flex;
+    align-items: center;
+    border: 0.3rem solid rgb(0, 0, 0);
+    padding: clamp(0.5rem, 1.5vw, 1rem);
+    margin: clamp(0.5rem, 1.5vw, 1rem);
+    font-family: "lemonada";
+    cursor: pointer;
+    transition: all 0.5s ease;
+}
+
+.home .view-toggle button:hover {
+    transition: all 0.5s ease;
+    background: rgb(0, 150, 255);
+    color: rgb(255, 255, 255);
+}
+
+.home .view-toggle button:active {
+    background: rgb(0, 100, 200);
+}
+
+.home .view-toggle button img {
+    width: clamp(1rem, 2vw, 3rem);
+    height: clamp(1rem, 2vw, 3rem);
+}
+
+.home .card-view {
+    color: rgb(255, 255, 255);
+}
+
+.home .card-view .row .column .header-line,
+.home .card-view .row .column .subheader {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    font-style: italic;
+}
+
+.home .card-view .row .column .subheader::before,
+.home .card-view .row .column .subheader::after {
+    flex: 1;
+    content: '';
+    padding: 0.1em;
+    margin: 0.1em;
+}
+
+.home .card-view .row .column .header-line::before,
+.home .card-view .row .column .header-line::after {
+    flex: 1;
+    content: '';
+    padding: 0.1em;
+    margin: 0.1em;
+    background-color: rgb(0, 0, 255);
+}
+
+.home .card-view .row {
+    display: flow-root;
+}
+
+.home .card-view .column {
+    position: relative;
+    float: left;
+    width: 100%;
+    padding: clamp(0.5rem, 1.5vw, 1rem);
+    box-sizing: border-box;
+    font-size: clamp(1rem, 2vw, 3rem);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    animation: none;
+}
+
+.home .card-view.grid-view .column {
+    width: 50%;
+}
+
+.home .card-view.flip-view {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    max-width: 100%;
+    margin-inline: auto;
+    perspective: 100rem;
+    perspective-origin: center;
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+.home .card-view.flip-view .row {
+    display: contents;
+}
+
+.home .card-view.flip-view .column {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    float: none;
+    width: 100%;
+    padding: clamp(0.5rem, 1.5vw, 1rem);
+    box-sizing: border-box;
+    font-size: clamp(1rem, 2vw, 3rem);
+    color: rgb(255, 255, 255);
+    background: none;
+    box-shadow: none;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: rotateX(-180deg);
+    animation: none;
+}
+
+.home .card-view.flip-view .column.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: rotateX(0deg) scale(1);
+}
+
+.home .card-view.flip-view .column.exit-left {
+    visibility: visible;
+    animation: exitLeft 900ms cubic-bezier(0.7, 0, 0.5, 1) forwards;
+}
+
+.home .card-view.flip-view .column.exit-right {
+    visibility: visible;
+    animation: exitRight 900ms cubic-bezier(0.7, 0, 0.5, 1) forwards;
+}
+
+.home .card-view.flip-view .column.enter-right {
+    visibility: visible;
+    animation: enterRight 900ms cubic-bezier(0.7, 0, 0.5, 1) forwards;
+}
+
+.home .card-view.flip-view .column.enter-left {
+    visibility: visible;
+    animation: enterLeft 900ms cubic-bezier(0.7, 0, 0.5, 1) forwards;
+}
+
+@keyframes exitLeft {
+    0% {
+        transform: rotateX(0deg) scale(1) translateZ(0);
+        opacity: 1;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: rotateX(-180deg) scale(1) translateZ(-3rem);
+        opacity: 0;
+    }
+}
+
+@keyframes exitRight {
+    0% {
+        transform: rotateX(0deg) scale(1) translateZ(0);
+        opacity: 1;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: rotateX(180deg) scale(1) translateZ(-3rem);
+        opacity: 0;
+    }
+}
+
+@keyframes enterRight {
+    0% {
+        transform: rotateX(180deg) scale(1) translateZ(-3rem);
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: rotateX(0deg) scale(1) translateZ(0);
+        opacity: 1;
+    }
+}
+
+@keyframes enterLeft {
+    0% {
+        transform: rotateX(-180deg) scale(1) translateZ(-3rem);
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: rotateX(0deg) scale(1) translateZ(0);
+        opacity: 1;
+    }
+}
+
+.card-carousel-controls {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(2rem, 8vw, 6rem);
+    width: 100%;
+    max-width: 100%;
+    margin-inline: auto;
+}
+
+.card-carousel-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: clamp(0.5rem, 1.5vw, 1rem);
+    width: clamp(3.5rem, 6vw, 6rem);
+    aspect-ratio: 1;
+    border: none;
+    border-radius: 50%;
+    background: rgb(0, 0, 0);
+    color: rgb(255, 255, 255);
+    font-size: clamp(2rem, 4vw, 4rem);
+    line-height: 1;
+    cursor: pointer;
+    transition: background 300ms ease, transform 300ms ease;
+    flex-shrink: 0;
+}
+
+.card-carousel-arrow:hover {
+    background: rgb(0, 150, 255);
+    transform: scale(1.5);
+}
+
+.card-carousel-arrow:active {
+    transform: scale(1);
+}
+
+@media (max-width: 800px) {
+    #btn-grid {
+        display: none;
+    }
+
+    .home .card-view.grid-view .column {
+        width: 100%;
+    }
+}
+
+/* Formatação dos sem estilo
+*/
+.no-style,
+.no-style a {
+    list-style: none;
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Formatação do texto com efeito RGB
+*/
+.home .container .glow-text {
+    color: rgb(0, 0, 0);
+    -webkit-animation: glow 3s ease infinite alternate;
+    -moz-animation: glow 3s ease infinite alternate;
+    animation: glow 3s ease infinite alternate;
+}
+
+/*@-webkit-keyframes glow*/
+@keyframes glow {
+    0% {
+        text-shadow:
+            0 0 0.2em rgb(255, 0, 0),
+            0 0 0.4em rgb(255, 0, 0),
+            0 0 0.6em rgb(255, 0, 0),
+            0 0 0.8em rgb(255, 0, 0),
+            0 0 1em rgb(255, 0, 0)
+    }
+
+    25% {
+        text-shadow:
+            0 0 0.2em rgb(0, 255, 0),
+            0 0 0.4em rgb(0, 255, 0),
+            0 0 0.6em rgb(0, 255, 0),
+            0 0 0.8em rgb(0, 255, 0),
+            0 0 1em rgb(0, 255, 0)
+    }
+
+    50% {
+        text-shadow:
+            0 0 0.2em rgb(0, 0, 255),
+            0 0 0.4em rgb(0, 0, 255),
+            0 0 0.6em rgb(0, 0, 255),
+            0 0 0.8em rgb(0, 0, 255),
+            0 0 1em rgb(0, 0, 255)
+    }
+}
+
+/*----------*----------*----------*/
+
+/* Responsividade
+*/
+
+/* Telas de referência:
+Mobile P: largura máxima: 360px
+Mobile M: largura máxima: 480px
+Mobile G / Phablet: largura máxima: 576px
+Tablet P: largura máxima: 768px
+Tablet L: largura máxima: 992px
+Laptop: largura máxima: 1200px
+Desktop G: largura mínima: 1200px
+4K: largura mínima: 1440px
+*/
+
+/* Mobile Pequeno
+Padrão usado como referência para aplicação do CSS
+@media screen and (max-width: 360px){}
+*/
+
+/* Mobile Médio
+Padrão de referência: se adapta
+@media screen and (max-width: 480px){}
+*/
+
+/* Mobile Grande / Phablet (phone + tablet)
+Padrão de referência: se adapta
+@media screen and (max-width: 576px){}
+*/
+
+/* Tablet Portrait (tablet modo retrato)
+Padrão de referência: se adapta
+@media screen and (max-width: 768px){}
+*/
+
+/* Tablet Landscape (tablet modo paisagem)
+Padrão de referência: se adapta
+@media screen and (max-width: 992px){}
+*/
+
+/* Laptop
+Padrão de referência: se adapta
+@media screen and (max-width: 1200px){}
+*/
+
+/* Desktop Grande
+Padrão de referência: se adapta
+@media screen and (min-width: 1200px){}
+*/
+
+/* 4K
+Padrão de referência: se adapta
+@media screen and (min-width: 1440px){}
+*/
+
+/*----------*----------*----------*/

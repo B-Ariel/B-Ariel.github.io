@@ -1,0 +1,402 @@
+/*----------*----------*----------*/
+
+/* Importação de fontes tipográficas - typeface
+*/
+
+/* Fonte do: Título
+*/
+@font-face {
+    font-family: "delius";
+    src: url("/assets/fonts/delius/delius-regular.ttf") format("truetype");
+}
+
+/*----------*----------*----------*/
+
+/* CSS da estrutura: exact.html
+*/
+
+body {
+    font-family: "delius";
+    font-style: normal;
+    font-size: clamp(1rem, 2vw, 3rem);
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+/* Formatação do vídeo do fundo
+*/
+body video#background-video {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    min-height: 100%;
+    user-select: none;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Formatação do menu lateral
+*/
+body aside nav.sidenav {
+    height: 100%;
+    width: 0;
+    position: fixed;
+    z-index: 100;
+    top: 0;
+    left: 0;
+    background-color: rgb(0, 0, 0);
+    overflow-x: hidden;
+    padding-top: 4rem;
+    transition: 1s;
+}
+
+body aside nav.sidenav a {
+    padding: 0.5rem 0.5rem 0.5rem 2rem;
+    text-decoration: none;
+    color: rgb(255, 255, 255);
+    display: block;
+    transition: 1s;
+}
+
+body aside nav.sidenav a:hover {
+    color: rgb(0, 255, 0);
+    text-decoration: underline;
+}
+
+body aside nav.sidenav .closebtn {
+    position: absolute;
+    top: 0;
+    right: 2rem;
+    margin-left: 3rem;
+}
+
+body main #menu-hamburguer {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem 1rem;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 99;
+    transition: margin-left 1s;
+}
+
+body main #menu-hamburguer .menu-container {
+    display: inline-block;
+    cursor: pointer;
+}
+
+body main #menu-hamburguer .menu-container .bar1,
+body main #menu-hamburguer .menu-container .bar2,
+body main #menu-hamburguer .menu-container .bar3 {
+    width: 2.5rem;
+    height: 0.4rem;
+    background-color: rgb(255, 255, 255);
+    margin: 0.4rem 0;
+    transition: 1s;
+}
+
+body main #menu-hamburguer .menu-container:hover .bar1,
+body main #menu-hamburguer .menu-container:hover .bar2,
+body main #menu-hamburguer .menu-container:hover .bar3 {
+    background-color: rgb(0, 255, 0);
+}
+
+.change-menu .bar1 {
+    transform: translate(0, 0.7rem) rotate(-45deg);
+}
+
+.change-menu .bar2 {
+    opacity: 0;
+}
+
+.change-menu .bar3 {
+    transform: translate(0, -0.7rem) rotate(45deg);
+}
+
+.sidenav .dropdown-btn {
+    font-size: clamp(1rem, 2vw, 3rem);
+    text-decoration: none;
+    color: rgb(255, 255, 255);
+    display: block;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    outline: none;
+    transition: 1s;
+}
+
+.sidenav .dropdown-btn:hover {
+    text-decoration: underline;
+}
+
+.sidenav .active {
+    background-color: rgb(0, 255, 0);
+    color: rgb(0, 0, 0);
+}
+
+.sidenav .dropdown-container {
+    display: none;
+    background-color: rgb(50, 50, 50);
+}
+
+/* Formatação do desktop
+*/
+body main .desktop {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Formatação da barra de ferramentas
+*/
+body main #menu-hamburguer .toolbar {
+    position: relative;
+    width: 100%;
+    height: clamp(4rem, 6vh, 3.5rem);
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0 1rem;
+    background: rgba(100, 100, 100, 0.7);
+    border-bottom: 0.3vw solid rgba(255, 255, 255, 0.7);
+    border-radius: 0.5rem;
+    z-index: 99;
+}
+
+body main #menu-hamburguer .toolbar button {
+    padding: clamp(0.5rem, 1.5vw, 1rem);
+    margin: clamp(0.5rem, 1.5vw, 1rem);
+    border: none;
+    border-radius: 0.3rem;
+    background: rgb(0, 0, 0);
+    color: rgb(0, 255, 0);
+    cursor: pointer;
+    transition: 0.5s;
+}
+
+body main #menu-hamburguer .toolbar button:hover {
+    background: rgb(0, 100, 0);
+    color: rgb(255, 255, 255);
+    text-decoration: underline;
+}
+
+/* Formatação da janela
+*/
+.window {
+    position: absolute;
+    min-width: clamp(12rem, 18vw, 18rem);
+    min-height: clamp(8rem, 16vh, 12rem);
+    background: rgb(30, 30, 30);
+    border: 0.3vw solid rgb(255, 255, 255);
+    border-radius: 0.5rem;
+    overflow: hidden;
+    box-shadow: 0 0.3vw 1vw rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.window.focus {
+    border-color: rgb(0, 255, 0);
+    box-shadow: 0 0.3vw 1vw rgba(0, 0, 0, 0.5);
+}
+
+/* Formatação do cabeçalho da janela
+*/
+.win-header {
+    height: clamp(2.3rem, 5vh, 2.8rem);
+    min-height: clamp(2.3rem, 5vh, 2.8rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 0.8rem;
+    background: rgb(50, 50, 50);
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+}
+
+.win-header:active {
+    cursor: grabbing;
+}
+
+.win-header .win-title {
+    color: rgb(255, 255, 255);
+    font-weight: bold;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* Formatação dos controles da janela
+*/
+.win-header .win-controls {
+    display: flex;
+    height: 100%;
+}
+
+.win-header .win-controls .win-control {
+    width: clamp(2rem, 4vw, 2.5rem);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: rgb(255, 255, 255);
+    cursor: pointer;
+}
+
+.win-header .win-controls .win-control:hover {
+    background: rgb(100, 100, 100);
+}
+
+.win-header .win-controls .win-min:hover {
+    background: rgb(30, 60, 255);
+}
+
+.win-header .win-controls .win-close:hover {
+    background: rgb(255, 30, 60);
+}
+
+/* Formatação do conteúdo da janela
+*/
+.win-body {
+    flex: 1;
+    min-height: 0;
+    padding: 1rem;
+    overflow: auto;
+    background: rgb(30, 30, 30);
+}
+
+/* Formatação da janela com arquivo html
+*/
+.win-body:has(iframe) {
+    padding: 0;
+    overflow: hidden;
+}
+
+.win-body iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: rgb(255, 255, 255);
+}
+
+/* Formatação da janela maximizada
+*/
+.window.max {
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 0;
+}
+
+/* Formatação da janela minimizada
+*/
+.window.min {
+    height: clamp(2.3rem, 5vh, 3rem) !important;
+    min-height: clamp(2.3rem, 5vh, 2.8rem);
+    overflow: hidden;
+}
+
+.window.min .win-body,
+.window.min .win-resize {
+    display: none;
+}
+
+/* Formatação das alças de redimensionamento da janela
+*/
+.win-resize {
+    position: absolute;
+    z-index: 20;
+}
+
+.win-n {
+    top: 0;
+    left: 0.5rem;
+    right: 0.5rem;
+    height: 0.3rem;
+    cursor: n-resize;
+}
+
+.win-s {
+    bottom: 0;
+    left: 0.5rem;
+    right: 0.5rem;
+    height: 0.3rem;
+    cursor: s-resize;
+}
+
+.win-e {
+    right: 0;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 0.3rem;
+    cursor: e-resize;
+}
+
+.win-w {
+    left: 0;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 0.3rem;
+    cursor: w-resize;
+}
+
+.win-ne {
+    top: 0;
+    right: 0;
+    width: 0.7rem;
+    height: 0.7rem;
+    cursor: ne-resize;
+}
+
+.win-nw {
+    top: 0;
+    left: 0;
+    width: 0.7rem;
+    height: 0.7rem;
+    cursor: nw-resize;
+}
+
+.win-se {
+    bottom: 0;
+    right: 0;
+    width: 0.7rem;
+    height: 0.7rem;
+    cursor: se-resize;
+}
+
+.win-sw {
+    bottom: 0;
+    left: 0;
+    width: 0.7rem;
+    height: 0.7rem;
+    cursor: sw-resize;
+}
+
+/* Formatação da janela minimizada na parte inferior
+*/
+.window.min {
+    box-shadow: 0 0.1vw 0.3vw rgba(0, 0, 0, 0.5);
+}
