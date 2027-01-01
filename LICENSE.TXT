@@ -1,0 +1,174 @@
+X - - - - - - - X - - - - - - - X
+
+PARA O PÚBLICO LUSÓFONO:
+    Licença MIT
+
+    Direitos autorais (c) 2025 Breno Ariel
+
+    Permissão é concedida, gratuitamente, a qualquer pessoa que obtenha uma cópia
+    deste software e arquivos de documentação associados (o "Software"), para lidar
+    com o Software sem restrição, incluindo, sem limitação, os direitos
+    de usar, copiar, modificar, mesclar, publicar, distribuir, sublicenciar e/ou vender
+    cópias do Software, e permitir que pessoas a quem o Software é
+    fornecido o façam, sujeito às seguintes condições:
+
+    O aviso de direitos autorais acima e este aviso de permissão devem ser incluídos em todas as
+    cópias ou partes substanciais do Software.
+
+    O SOFTWARE É FORNECIDO "NO ESTADO EM QUE SE ENCONTRA", SEM GARANTIA DE QUALQUER TIPO, EXPRESSA OU
+    IMPLÍCITA, INCLUINDO, MAS NÃO SE LIMITANDO ÀS GARANTIAS DE COMERCIALIZAÇÃO,
+    ADEQUAÇÃO A UM DETERMINADO FIM E NÃO VIOLAÇÃO. EM NENHUMA HIPÓTESE OS
+    AUTORES OU TITULARES DE DIREITOS AUTORAIS SERÃO RESPONSÁVEIS POR QUALQUER REIVINDICAÇÃO, DANOS OU OUTRA
+    RESPONSABILIDADE, SEJA EM UMA AÇÃO DE CONTRATO, ATO ILÍCITO OU OUTRO, DECORRENTE DE,
+    DE OU EM CONEXÃO COM O SOFTWARE OU O USO OU OUTRAS NEGOCIAÇÕES NO SOFTWARE.
+
+X - - - - - - - X - - - - - - - X
+
+PARA EL PÚBLICO HISPANOHABLANTE:
+    Licencia MIT
+    
+    Derechos de autor © 2025 Breno Ariel
+
+    Se concede permiso, sin cargo alguno, a cualquier persona que obtenga una copia
+    de este software y la documentación asociada (el «Software»), para utilizar
+    el Software sin restricción alguna, incluyendo, entre otros, los derechos
+    de usar, copiar, modificar, fusionar, publicar, distribuir, sublicenciar y/o vender
+    copias del Software, y para permitir a las personas a quienes se les proporcione el Software
+    que hagan lo mismo, sujeto a las siguientes condiciones:
+
+    El aviso de derechos de autor anterior y este aviso de permiso deben incluirse en todas
+    las copias o partes sustanciales del Software.
+
+    EL SOFTWARE SE PROPORCIONA «TAL CUAL», SIN GARANTÍA DE NINGÚN TIPO, EXPRESA O 
+    IMPLÍCITA, INCLUYENDO, ENTRE OTRAS, LAS GARANTÍAS DE COMERCIABILIDAD,
+    IDONEIDAD PARA UN PROPÓSITO PARTICULAR Y NO INFRACCIÓN. EN NINGÚN CASO
+    LOS AUTORES O TITULARES DE LOS DERECHOS DE AUTOR SERÁN RESPONSABLES DE NINGUNA RECLAMACIÓN, DAÑO U OTRA
+    RESPONSABILIDAD, YA SEA POR INCUMPLIMIENTO DE CONTRATO, RESPONSABILIDAD EXTRACONTRACTUAL O DE OTRO TIPO, QUE SURJA DE,
+    O EN RELACIÓN CON, EL SOFTWARE O SU USO O CUALQUIER OTRA OPERACIÓN CON EL MISMO.
+
+X - - - - - - - X - - - - - - - X
+
+POUR LE PUBLIC FRANCOPHONE:
+    Licence MIT
+
+    droit d’auteur (c) 2025 Breno Ariel
+
+    L'autorisation est accordée, à titre gratuit, à toute personne obtenant une copie
+    de ce logiciel et des fichiers de documentation associés (le « Logiciel »),
+    d'utiliser le Logiciel sans restriction, y compris, sans s'y limiter, les droits
+    d'utiliser, de copier, de modifier, de fusionner, de publier, de distribuer,
+    de concéder des sous-licences et/ou de vendre des copies du Logiciel, et
+    d'autoriser les personnes auxquelles le Logiciel est fourni à agir de même,
+    sous réserve des conditions suivantes :
+
+    La mention de copyright ci-dessus et la présente autorisation doivent être
+    incluses dans toutes les copies ou parties substantielles du Logiciel. 
+
+    LE LOGICIEL EST FOURNI « EN L'ÉTAT », SANS GARANTIE D'AUCUNE SORTE, EXPRESSE OU
+    IMPLICITE, Y COMPRIS, MAIS SANS S'Y LIMITER, LES GARANTIES DE QUALITÉ MARCHANDE,
+    D'ADÉQUATION À UN USAGE PARTICULIER ET D'ABSENCE DE CONTREFAÇON. EN AUCUN CAS
+    LES AUTEURS OU TITULAIRES DU DROIT D'AUTEUR NE SAURAIENT ÊTRE TENUS RESPONSABLES
+    DE TOUTE RÉCLAMATION, DOMMAGE OU AUTRE RESPONSABILITÉ, QUE CE SOIT DANS LE CADRE
+    D'UN CONTRAT, D'UN DÉLIT CIVIL OU AUTRE, RÉSULTANT DE, OU EN LIEN AVEC, LE
+    LOGICIEL OU SON UTILISATION, OU TOUTE AUTRE OPÉRATION PORTANT SUR LE LOGICIEL.
+
+X - - - - - - - X - - - - - - - X
+
+PER IL PUBBLICO DI LINGUA ITALIANA:
+    Licenza MIT
+
+    Diritti d'autore (c) 2025 Breno Ariel
+
+    È concesso il permesso, a titolo gratuito, a chiunque ottenga una copia
+    di questo software e dei relativi file di documentazione (il "Software"), di utilizzare
+    il Software senza restrizioni, inclusi, a titolo esemplificativo, i diritti
+    di utilizzo, copia, modifica, fusione, pubblicazione, distribuzione, sublicenza e/o vendita
+    di copie del Software, e di consentire alle persone a cui il Software viene fornito
+    di farlo, alle seguenti condizioni:
+
+    L'avviso di copyright di cui sopra e il presente avviso di autorizzazione devono essere inclusi in tutte
+    copie o parti sostanziali del Software.
+
+    IL SOFTWARE VIENE FORNITO "COSÌ COM'È", SENZA ALCUNA GARANZIA DI ALCUN TIPO, ESPLICITA O
+    IMPLICITA, INCLUSE, A TITOLO ESEMPLIFICATIVO, LE GARANZIE DI COMMERCIABILITÀ,
+    IDONEITÀ PER UNO SCOPO PARTICOLARE E NON VIOLAZIONE DEI DIRITTI DI TERZI. IN NESSUN CASO
+    GLI AUTORI O I TITOLARI DEI DIRITTI D'AUTORE SARANNO RESPONSABILI PER QUALSIASI RICHIESTA DI RISARCIMENTO, DANNO O ALTRA
+    RESPONSABILITÀ, SIA ESSA DI NATURA CONTRATTUALE, EXTRACONTRATTUALE O DI ALTRO TIPO, DERIVANTE DA O IN RELAZIONE AL SOFTWARE O AL SUO UTILIZZO.
+
+X - - - - - - - X - - - - - - - X
+
+FOR THE ENGLISH-SPEAKING AUDIENCE:
+    MIT License
+
+    Copyright (c) 2025 Breno Ariel
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+X - - - - - - - X - - - - - - - X
+
+FÜR DAS DEUTSCHSPRACHIGE PUBLIKUM:
+    MIT-Lizenz
+
+    Urheberrecht (c) 2025 Breno Ariel
+
+    Jedem, der eine Kopie dieser Software und der zugehörigen Dokumentationsdateien
+    (die „Software“) erhält, wird hiermit kostenlos die Erlaubnis erteilt,
+    uneingeschränkt mit der Software zu verfahren. Dies umfasst insbesondere
+    das Recht zur Nutzung, Vervielfältigung, Änderung, Zusammenführung, Veröffentlichung,
+    Verbreitung, Unterlizenzierung und/oder zum Verkauf von Kopien der Software,
+    sowie die Befugnis, Personen, denen die Software zur Verfügung gestellt wird,
+    diese Rechte ebenfalls einzuräumen – unter der Voraussetzung, dass die
+    folgenden Bedingungen erfüllt sind:
+
+    Der obige Urheberrechtshinweis und dieser Erlaubnishinweis müssen in allen
+    Kopien oder wesentlichen Teilen der Software enthalten sein. 
+
+    DIE SOFTWARE WIRD OHNE MÄNGELGEWÄHR („AS IS“) BEREITGESTELLT, UND ZWAR OHNE
+    JEGLICHE AUSDRÜCKLICHE ODER STILLSCHWEIGENDE GARANTIE. DIES GILT INSBESONDERE
+    FÜR DIE GARANTIE DER MARKTGÄNGIGKEIT, DER EIGNUNG FÜR EINEN BESTIMMTEN ZWECK
+    SOWIE DER NICHTVERLETZUNG VON RECHTEN DRITTER. DIE AUTOREN ODER
+    URHEBERRECHTSINHABER SIND IN KEINEM FALL HAFTBAR FÜR ANSPRÜCHE, SCHÄDEN ODER
+    SONSTIGE VERPFLICHTUNGEN – SEI ES AUS VERTRAG, UNERLAUBTER HANDLUNG ODER
+    ANDERWEITIG –, DIE SICH AUS DER SOFTWARE, IHRER NUTZUNG ODER DEM UMGANG
+    MIT IHR ERGEBEN ODER DAMIT IN ZUSAMMENHANG STEHEN.
+
+X - - - - - - - X - - - - - - - X
+
+POR LA ESPERANTA PUBLIKO:
+    MIT-Licenco
+
+    Kopirajto (c) 2025 Breno Ariel
+
+    Permeso estas donita, senpage, al ĉiu persono, kiu akiras kopion
+    de ĉi tiu programaro kaj rilataj dokumentaj dosieroj (la "Programaro"), trakti
+    la Programaron sen restriktoj, inkluzive de, sed ne limigite al, la rajtoj
+    uzi, kopii, modifi, kunfandi, publikigi, distribui, sublicenci kaj/aŭ vendi
+    kopiojn de la Programaro, kaj permesi al personoj, al kiuj la Programaro estas provizita
+    fari tion, kondiĉe de la jenaj kondiĉoj:
+
+    La supra kopirajta avizo kaj ĉi tiu permesa avizo devas esti inkluditaj en ĉiuj
+    kopioj aŭ grandaj partoj de la Programaro.
+
+    LA PROGRAMARO ESTAS PROVIZITA "KIELE ĜI ESTAS", SEN IA AJN GARANTIO, EKSPRESA
+    AŬ IMPLICITA, INKLUZIVE DE, SED NE LIMIGITE AL, LA GARANTIOJ DE KOMERCEBLECO,
+    TAŬGECO POR SPECIFA CELO, KAJ NE-MALOBSERVO. EN NENIA KAZO
+    LA AŬTOROJ AŬ KOPIRAJTO-TENANTOJ RESPONDECAS PRI AJNA POSTULO, DIFEKTO, AŬ ALIA
+    RESPONSECO, ĈU PRO KONTRAKTA, DELIKTO, AŬ ALIE, REZULTANTA EL, DE,
+    AŬ RILATA KUN LA PROGRAMARO AŬ LA UZO DE AŬ ALIAJ INTERKONSENTOJ EN LA PROGRAMARO.
+
+X - - - - - - - X - - - - - - - X
